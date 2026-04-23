@@ -7,7 +7,7 @@
 
 ## 💡 About Me
 
-🎓 I'm a third-year engineering student at **Télécom Paris**, currently enrolled in the Master MVA research program.  
+🎓 I'm a third-year engineering student at **Télécom Paris**, currently enrolled in the Master **MVA** research program.  
 💻 I love building impactful projects using **Python**, **C++**, and exploring the depths of **machine learning research**.  
 🤖 I ~am~ was also active in the **Télécom Robotics** club and enjoy working on real-world robotics challenges.  
 🚀 Always eager to learn, collaborate, and tackle new technical problems!
