@@ -59,8 +59,8 @@
 
 ## 📂 Featured Projects
 
-- [**TSIA-TP**](https://github.com/KHOUTAIBI/TSIA-TP)  
-  Signal processing labs and visualization with Python. Covers filtering, convolution, sampling, and more.
+- [**MVA-2026**](https://github.com/KHOUTAIBI/MVA-2026)  
+  This repository gathers projects, practical work, and research-oriented implementations developed during the MVA 2026 program. It covers a broad range of topics in modern machine and deep learning. 
 
 - [**AI-Games**](https://github.com/KHOUTAIBI/AI-games)  
   Project about AI learning to play video games using reinforcement learning, featuring: Pytorch, Tensorflow, Deep Q Learning, PPO and DDPG.
