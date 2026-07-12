@@ -1,5 +1,9 @@
-<h1 align="center">Hi 👋, I'm Iliass Khoutaibi </h1>
+<h1 align="center">Hi 👋, I'm Iliass Khoutaibi</h1>
 <h3 align="center">Passionate about Applied Mathematics and Computer Science</h3>
+
+<p align="center">
+  <a href="https://khoutaibi.github.io"><img src="https://img.shields.io/badge/🌐_Personal_Website-khoutaibi.github.io-0e75b6?style=for-the-badge" alt="Personal Website" /></a>
+</p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=khoutaibi&label=Profile%20views&color=0e75b6&style=flat" alt="khoutaibi" />
@@ -7,10 +11,61 @@
 
 ## 💡 About Me
 
-🎓 I'm a third-year engineering student at **Télécom Paris**, currently enrolled in the Master **MVA** research program.  
-💻 I love building impactful projects using **Python**, **C++**, and exploring the depths of **machine learning research**.  
-🤖 I ~am~ was also active in the **Télécom Robotics** club and enjoy working on real-world robotics challenges.  
+🎓 I'm a third-year engineering student at **Télécom Paris**, currently enrolled in the Master **MVA** research program.
+💻 I love building impactful projects using **Python**, **C++**, and exploring the depths of **machine learning research**.
+🤖 I ~am~ was also active in the **Télécom Robotics** club and enjoy working on real-world robotics challenges.
 🚀 Always eager to learn, collaborate, and tackle new technical problems!
+
+## 🧠 I'm Currently Learning
+
+- Advanced probability & statistical modeling
+- Machine learning theory and applications
+- Robotics using Machine Learning
+- Signal processing for AI (TSIA track)
+
+## 🛠 Languages & Tools
+
+**Languages**
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="C" />
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
+
+**Machine Learning & Data**
+
+<p>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
+</p>
+
+**Tools & Robotics**
+
+<p>
+  <img src="https://img.shields.io/badge/ROS2-22314E?style=flat-square&logo=ros&logoColor=white" alt="ROS 2" />
+  <img src="https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white" alt="Arduino" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+</p>
+
+## 📂 Featured Projects
+
+| Project | Description | Tech |
+| --- | --- | --- |
+| [**MVA-2026**](https://github.com/KHOUTAIBI/MVA-2026) | Projects, practical work, and research-oriented implementations from the MVA 2026 program, covering modern machine and deep learning | PyTorch, Python |
+| [**AI-Games**](https://github.com/KHOUTAIBI/AI-games) | AI agents learning to play video games with reinforcement learning: Deep Q-Learning, PPO, and DDPG | PyTorch, TensorFlow |
+| [**NumericalAnalysis**](https://github.com/KHOUTAIBI/NumericalAnalysis) | Comprehensive Python implementations of numerical methods for integration, interpolation, and solving systems | Python, NumPy |
+
+➡️ More on my website: **[khoutaibi.github.io](https://khoutaibi.github.io)**
 
 ## 🔗 Connect with Me
 
@@ -27,46 +82,6 @@
 </p>
 
 📫 Reach me: **iliass.khoutaibi@telecom-paris.fr**
-
-## 🧠 I’m Currently Learning
-
-- Advanced probability & statistical modeling  
-- Machine learning theory and applications  
-- Robotics using Machine Learning 
-- Signal processing for AI (TSIA track)
-
-## 🛠 Languages & Tools
-
-<p align="left">
-  <a href="https://www.python.org" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="40" height="40"/></a>
-  <a href="https://www.java.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" width="40" height="40"/></a>
-  <a href="https://www.cprogramming.com/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" width="40" height="40"/></a>
-  <a href="http://cppreference.com/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" width="40" height="40"/></a>
-  <a href="https://www.typescriptlang.org/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="40" height="40"/></a>
-  <a href="https://www.javascript.com/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="40" height="40"/></a>
-  <a href="https://reactjs.org/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" width="40" height="40"/></a>
-  <a href="https://pytorch.org/" target="_blank"><img src="https://www.vectorlogo.zone/logos/pytorch/pytorch-icon.svg" width="40" height="40"/></a>
-  <a href="https://www.tensorflow.org" target="_blank"><img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" width="40" height="40"/></a>
-  <a href="https://scikit-learn.org/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" width="40" height="40"/></a>
-  <a href="https://pandas.pydata.org/" target="_blank"><img src="https://pandas.pydata.org/static/img/pandas_mark.svg" width="40" height="40"/></a>
-  <a href="https://opencv.org/" target="_blank"><img src="https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg" width="40" height="40"/></a>
-  <a href="https://www.mysql.com/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" width="40" height="40"/></a>
-  <a href="https://www.postgresql.org" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" width="40" height="40"/></a>
-  <a href="https://git-scm.com/" target="_blank"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" width="40" height="40"/></a>
-  <a href="https://www.arduino.cc/" target="_blank"><img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="arduino" width="40" height="40"/></a>
-  <a href="https://www.ros.org/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Ros_logo.svg" alt="ros2" width="80" height="50"/></a>
-</p>
-
-## 📂 Featured Projects
-
-- [**MVA-2026**](https://github.com/KHOUTAIBI/MVA-2026)  
-  This repository gathers projects, practical work, and research-oriented implementations developed during the MVA 2026 program. It covers a broad range of topics in modern machine and deep learning. 
-
-- [**AI-Games**](https://github.com/KHOUTAIBI/AI-games)  
-  Project about AI learning to play video games using reinforcement learning, featuring: Pytorch, Tensorflow, Deep Q Learning, PPO and DDPG.
-
-- [**NumericalAnalysis**](https://github.com/KHOUTAIBI/NumericalAnalysis)  
-  Comprehensive Python implementations of numerical methods for integration, interpolation, and solving systems.
 
 ## 📊 Stats & Activity
 
@@ -85,4 +100,3 @@
 ---
 
 > ⚡ _Fun fact_: I enjoy reimplementing things in C++.
-
