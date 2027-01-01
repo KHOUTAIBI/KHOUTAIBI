@@ -1,6 +1,8 @@
 # Iliass Khoutaibi
 
-**Research Scientist Intern at Meta FAIR**, Paris &nbsp;·&nbsp; [<img src="assets/icons/globe.svg" alt="" width="16" height="16" align="middle" />&nbsp;Website](https://khoutaibi.github.io) &nbsp;·&nbsp; [<img src="assets/icons/scholar.png" alt="" width="18" height="18" align="middle" />&nbsp;Google Scholar](https://scholar.google.com/citations?user=xEnIxVEAAAAJ&hl=en) &nbsp;·&nbsp; [<img src="assets/icons/linkedin.svg" alt="" width="18" height="18" align="middle" />&nbsp;LinkedIn](https://linkedin.com/in/iliass-khoutaibi-408439290) &nbsp;·&nbsp; [<img src="assets/icons/gmail.png" alt="" width="18" height="18" align="middle" />&nbsp;Email](mailto:khoutaibi.iliass@gmail.com)
+**Research Scientist Intern at Meta FAIR**, Paris
+
+[<img src="assets/icons/globe.svg" alt="" width="18" height="21" align="absmiddle" />&nbsp;&#8239;Website](https://khoutaibi.github.io) &emsp; [<img src="assets/icons/scholar.png" alt="" width="18" height="21" align="absmiddle" />&nbsp;&#8239;Google&nbsp;Scholar](https://scholar.google.com/citations?user=xEnIxVEAAAAJ&hl=en) &emsp; [<img src="assets/icons/linkedin.svg" alt="" width="18" height="21" align="absmiddle" />&nbsp;&#8239;LinkedIn](https://linkedin.com/in/iliass-khoutaibi-408439290) &emsp; [<img src="assets/icons/gmail.png" alt="" width="18" height="21" align="absmiddle" />&nbsp;&#8239;Email](mailto:khoutaibi.iliass@gmail.com)
 
 I work on machine learning, with a focus on representation learning, generative models, and robotics. Previously, I was a visiting research intern at **Harvard University**.
 
