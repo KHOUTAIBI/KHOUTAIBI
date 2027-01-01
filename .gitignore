@@ -1,0 +1,17 @@
+# Private or unused here
+cv/
+images/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+
+# Secrets
+.env

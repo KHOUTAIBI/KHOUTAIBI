@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+<title>Constrained decoding: a finite state machine compiled from a regular expression masks every token that would break the format</title>
+<style>svg{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.b{font-weight:600}@media (prefers-reduced-motion:no-preference){.k0{animation:k0 14s ease-in-out -11.5s infinite}@keyframes k0{0%{opacity:0}7.14%{opacity:0}10%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k1{animation:k1 14s ease-in-out -11.5s infinite}@keyframes k1{0%{opacity:0}1.43%{opacity:0}4.29%{opacity:1}7.14%{opacity:1}10%{opacity:.66}95.71%{opacity:.66}98.57%{opacity:0}100%{opacity:0}}.k2{animation:k2 14s ease-in-out -11.5s infinite}@keyframes k2{0%{opacity:0}1.43%{opacity:0}4.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k3{animation:k3 14s ease-in-out -11.5s infinite}@keyframes k3{0%{opacity:0}11.43%{opacity:0}14.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k4{animation:k4 14s ease-in-out -11.5s infinite}@keyframes k4{0%{opacity:0}22.14%{opacity:0}25%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k5{animation:k5 14s ease-in-out -11.5s infinite}@keyframes k5{0%{opacity:0}16.43%{opacity:0}19.29%{opacity:1}22.14%{opacity:1}25%{opacity:.66}95.71%{opacity:.66}98.57%{opacity:0}100%{opacity:0}}.k6{animation:k6 14s ease-in-out -11.5s infinite}@keyframes k6{0%{opacity:0}16.43%{opacity:0}19.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k7{animation:k7 14s ease-in-out -11.5s infinite}@keyframes k7{0%{opacity:0}26.43%{opacity:0}29.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k8{animation:k8 14s ease-in-out -11.5s infinite}@keyframes k8{0%{opacity:0}37.14%{opacity:0}40%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k9{animation:k9 14s ease-in-out -11.5s infinite}@keyframes k9{0%{opacity:0}31.43%{opacity:0}34.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k10{animation:k10 14s ease-in-out -11.5s infinite}@keyframes k10{0%{opacity:0}31.43%{opacity:0}34.29%{opacity:1}37.14%{opacity:1}40%{opacity:.66}95.71%{opacity:.66}98.57%{opacity:0}100%{opacity:0}}.k11{animation:k11 14s ease-in-out -11.5s infinite}@keyframes k11{0%{opacity:0}41.43%{opacity:0}44.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k12{animation:k12 14s ease-in-out -11.5s infinite}@keyframes k12{0%{opacity:0}52.14%{opacity:0}55%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k13{animation:k13 14s ease-in-out -11.5s infinite}@keyframes k13{0%{opacity:0}46.43%{opacity:0}49.29%{opacity:1}52.14%{opacity:1}55%{opacity:.66}95.71%{opacity:.66}98.57%{opacity:0}100%{opacity:0}}.k14{animation:k14 14s ease-in-out -11.5s infinite}@keyframes k14{0%{opacity:0}46.43%{opacity:0}49.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k15{animation:k15 14s ease-in-out -11.5s infinite}@keyframes k15{0%{opacity:0}56.43%{opacity:0}59.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k16{animation:k16 14s ease-in-out -11.5s infinite}@keyframes k16{0%{opacity:0}67.14%{opacity:0}70%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k17{animation:k17 14s ease-in-out -11.5s infinite}@keyframes k17{0%{opacity:0}61.43%{opacity:0}64.29%{opacity:1}67.14%{opacity:1}70%{opacity:.66}95.71%{opacity:.66}98.57%{opacity:0}100%{opacity:0}}.k18{animation:k18 14s ease-in-out -11.5s infinite}@keyframes k18{0%{opacity:0}61.43%{opacity:0}64.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k19{animation:k19 14s ease-in-out -11.5s infinite}@keyframes k19{0%{opacity:0}71.43%{opacity:0}74.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k20{animation:k20 14s ease-in-out -11.5s infinite}@keyframes k20{0%{opacity:0}0%{opacity:0}2.86%{opacity:1}15%{opacity:1}17.86%{opacity:0}100%{opacity:0}}.k21{animation:k21 14s ease-in-out -11.5s infinite}@keyframes k21{0%{opacity:0}15%{opacity:0}17.86%{opacity:1}30%{opacity:1}32.86%{opacity:0}100%{opacity:0}}.k22{animation:k22 14s ease-in-out -11.5s infinite}@keyframes k22{0%{opacity:0}30%{opacity:0}32.86%{opacity:1}45%{opacity:1}47.86%{opacity:0}100%{opacity:0}}.k23{animation:k23 14s ease-in-out -11.5s infinite}@keyframes k23{0%{opacity:0}45%{opacity:0}47.86%{opacity:1}60%{opacity:1}62.86%{opacity:0}100%{opacity:0}}.k24{animation:k24 14s ease-in-out -11.5s infinite}@keyframes k24{0%{opacity:0}60%{opacity:0}62.86%{opacity:1}75%{opacity:1}77.86%{opacity:0}100%{opacity:0}}.k25{animation:k25 14s ease-in-out -11.5s infinite}@keyframes k25{0%{opacity:0}75%{opacity:0}77.86%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}.k26{animation:k26 14s ease-in-out -11.5s infinite}@keyframes k26{0%{fill-opacity:0}12.86%{fill-opacity:0}15.71%{fill-opacity:1}95.71%{fill-opacity:1}98.57%{fill-opacity:0}100%{fill-opacity:0}}.k27{animation:k27 14s ease-in-out -11.5s infinite}@keyframes k27{0%{fill-opacity:0}27.86%{fill-opacity:0}30.71%{fill-opacity:1}95.71%{fill-opacity:1}98.57%{fill-opacity:0}100%{fill-opacity:0}}.k28{animation:k28 14s ease-in-out -11.5s infinite}@keyframes k28{0%{fill-opacity:0}42.86%{fill-opacity:0}45.71%{fill-opacity:1}95.71%{fill-opacity:1}98.57%{fill-opacity:0}100%{fill-opacity:0}}.k29{animation:k29 14s ease-in-out -11.5s infinite}@keyframes k29{0%{fill-opacity:0}57.86%{fill-opacity:0}60.71%{fill-opacity:1}95.71%{fill-opacity:1}98.57%{fill-opacity:0}100%{fill-opacity:0}}.k30{animation:k30 14s ease-in-out -11.5s infinite}@keyframes k30{0%{fill-opacity:0}72.86%{fill-opacity:0}75.71%{fill-opacity:1}95.71%{fill-opacity:1}98.57%{fill-opacity:0}100%{fill-opacity:0}}.k31{animation:k31 14s ease-in-out -11.5s infinite}@keyframes k31{0%{opacity:0}76.43%{opacity:0}79.29%{opacity:1}95.71%{opacity:1}98.57%{opacity:0}100%{opacity:0}}}</style>
+<rect width="640" height="400" rx="16" fill="#0c111b"/>
+<text x="22" y="45" font-size="18" fill="#98a3b3">regex</text>
+<text x="22" y="138" font-size="18" fill="#98a3b3">next token</text>
+<text x="22" y="242" font-size="18" fill="#98a3b3">state</text>
+<text x="22" y="309" font-size="18" fill="#98a3b3">output</text>
+<text x="103" y="45" font-size="19" fill="#ecf1f8" class="m">\{"year": [0-9]{4}\}</text>
+<rect x="126.5" y="66" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k1" opacity="0.66"><text x="167.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">Sure</text></g>
+<path d="M139.9 80h55.2" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k0"/>
+<rect x="126.5" y="99" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k1" opacity="0.66"><text x="167.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">The</text></g>
+<path d="M145.3 113h44.4" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k0"/>
+<rect x="126.5" y="132" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k2"><text x="167.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">{"</text></g>
+<g class="k0"><rect x="126.5" y="132" width="82" height="28" rx="5" fill="#155e68" stroke="#2bb6c4" stroke-width="1.5"/><text x="167.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">{"</text></g>
+<rect x="126.5" y="165" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k1" opacity="0.66"><text x="167.5" y="185" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">[</text></g>
+<path d="M156.1 179h22.8" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k0"/>
+<path d="M137 236L188 236" fill="none" stroke="#53617a" stroke-width="2"/><path d="M197 236L188 240.5L188 231.5z" fill="#53617a"/>
+<g class="k3"><path d="M137 236L188 236" fill="none" stroke="#2bb6c4" stroke-width="2"/><path d="M197 236L188 240.5L188 231.5z" fill="#2bb6c4"/></g>
+<rect x="221.5" y="66" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k5" opacity="0.66"><text x="262.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">name</text></g>
+<path d="M234.9 80h55.2" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k4"/>
+<rect x="221.5" y="99" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k6"><text x="262.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">year</text></g>
+<g class="k4"><rect x="221.5" y="99" width="82" height="28" rx="5" fill="#155e68" stroke="#2bb6c4" stroke-width="1.5"/><text x="262.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">year</text></g>
+<rect x="221.5" y="132" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k5" opacity="0.66"><text x="262.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">date</text></g>
+<path d="M234.9 146h55.2" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k4"/>
+<rect x="221.5" y="165" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k5" opacity="0.66"><text x="262.5" y="185" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">}</text></g>
+<path d="M251.1 179h22.8" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k4"/>
+<path d="M232 236L283 236" fill="none" stroke="#53617a" stroke-width="2"/><path d="M292 236L283 240.5L283 231.5z" fill="#53617a"/>
+<g class="k7"><path d="M232 236L283 236" fill="none" stroke="#2bb6c4" stroke-width="2"/><path d="M292 236L283 240.5L283 231.5z" fill="#2bb6c4"/></g>
+<rect x="316.5" y="66" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k9"><text x="357.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">":</text></g>
+<g class="k8"><rect x="316.5" y="66" width="82" height="28" rx="5" fill="#155e68" stroke="#2bb6c4" stroke-width="1.5"/><text x="357.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">":</text></g>
+<rect x="316.5" y="99" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k10" opacity="0.66"><text x="357.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">is</text></g>
+<path d="M340.7 113h33.6" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k8"/>
+<rect x="316.5" y="132" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k10" opacity="0.66"><text x="357.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">",</text></g>
+<path d="M340.7 146h33.6" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k8"/>
+<rect x="316.5" y="165" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k10" opacity="0.66"><text x="357.5" y="185" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">"}</text></g>
+<path d="M340.7 179h33.6" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k8"/>
+<path d="M327 236L378 236" fill="none" stroke="#53617a" stroke-width="2"/><path d="M387 236L378 240.5L378 231.5z" fill="#53617a"/>
+<g class="k11"><path d="M327 236L378 236" fill="none" stroke="#2bb6c4" stroke-width="2"/><path d="M387 236L378 240.5L378 231.5z" fill="#2bb6c4"/></g>
+<rect x="411.5" y="66" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k13" opacity="0.66"><text x="452.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">"</text></g>
+<path d="M441.1 80h22.8" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k12"/>
+<rect x="411.5" y="99" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k13" opacity="0.66"><text x="452.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">null</text></g>
+<path d="M424.9 113h55.2" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k12"/>
+<rect x="411.5" y="132" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k14"><text x="452.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">1977</text></g>
+<g class="k12"><rect x="411.5" y="132" width="82" height="28" rx="5" fill="#155e68" stroke="#2bb6c4" stroke-width="1.5"/><text x="452.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">1977</text></g>
+<rect x="411.5" y="165" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k13" opacity="0.66"><text x="452.5" y="185" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">the</text></g>
+<path d="M430.3 179h44.4" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k12"/>
+<path d="M422 236L473 236" fill="none" stroke="#53617a" stroke-width="2"/><path d="M482 236L473 240.5L473 231.5z" fill="#53617a"/>
+<g class="k15"><path d="M422 236L473 236" fill="none" stroke="#2bb6c4" stroke-width="2"/><path d="M482 236L473 240.5L473 231.5z" fill="#2bb6c4"/></g>
+<rect x="506.5" y="66" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k17" opacity="0.66"><text x="547.5" y="86" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">,</text></g>
+<path d="M536.1 80h22.8" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k16"/>
+<rect x="506.5" y="99" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k18"><text x="547.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">}</text></g>
+<g class="k16"><rect x="506.5" y="99" width="82" height="28" rx="5" fill="#155e68" stroke="#2bb6c4" stroke-width="1.5"/><text x="547.5" y="119" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">}</text></g>
+<rect x="506.5" y="132" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k17" opacity="0.66"><text x="547.5" y="152" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">"}</text></g>
+<path d="M530.7 146h33.6" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k16"/>
+<rect x="506.5" y="165" width="82" height="28" rx="5" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k17" opacity="0.66"><text x="547.5" y="185" font-size="18" fill="#ecf1f8" class="m" text-anchor="middle">AD</text></g>
+<path d="M530.7 179h33.6" fill="none" stroke="#98a3b3" stroke-width="1.5" class="k16"/>
+<path d="M517 236L564 236" fill="none" stroke="#53617a" stroke-width="2"/><path d="M573 236L564 240.5L564 231.5z" fill="#53617a"/>
+<g class="k19"><path d="M517 236L564 236" fill="none" stroke="#2bb6c4" stroke-width="2"/><path d="M573 236L564 240.5L564 231.5z" fill="#2bb6c4"/></g>
+<circle cx="120" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="120" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q0</text>
+<g class="k20" opacity="0"><circle cx="120" cy="236" r="17.5" fill="#f2b24a"/><text x="120" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q0</text></g>
+<circle cx="215" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="215" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q1</text>
+<g class="k21" opacity="0"><circle cx="215" cy="236" r="17.5" fill="#f2b24a"/><text x="215" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q1</text></g>
+<circle cx="310" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="310" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q2</text>
+<g class="k22" opacity="0"><circle cx="310" cy="236" r="17.5" fill="#f2b24a"/><text x="310" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q2</text></g>
+<circle cx="405" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="405" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q3</text>
+<g class="k23" opacity="0"><circle cx="405" cy="236" r="17.5" fill="#f2b24a"/><text x="405" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q3</text></g>
+<circle cx="500" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="500" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q4</text>
+<g class="k24" opacity="0"><circle cx="500" cy="236" r="17.5" fill="#f2b24a"/><text x="500" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q4</text></g>
+<circle cx="595" cy="236" r="21" fill="none" stroke="#98a3b3" stroke-width="1.5"/>
+<circle cx="595" cy="236" r="17" fill="#121a28" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="595" y="242" font-size="17" fill="#98a3b3" text-anchor="middle">q5</text>
+<g class="k25"><circle cx="595" cy="236" r="17.5" fill="#f2b24a"/><text x="595" y="242" font-size="17" fill="#0c111b" text-anchor="middle" class="b">q5</text></g>
+<rect x="103" y="279" width="515" height="47" rx="8" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="120" y="311" font-size="25" fill="#ecf1f8" class="m"><tspan class="k26">{"</tspan><tspan class="k27">year</tspan><tspan class="k28">":</tspan><tspan class="k29"> 1977</tspan><tspan class="k30">}</tspan></text>
+<g class="k31"><path d="M525 303l6 6l11-13" fill="none" stroke="#2bb6c4" stroke-width="2.5"/><text x="552" y="309" font-size="18" fill="#98a3b3">valid</text></g>
+<circle cx="29" cy="375" r="6.5" fill="#f2b24a"/><text x="43" y="381.5" font-size="19" fill="#98a3b3">current state</text><circle cx="187" cy="375" r="6.5" fill="#2bb6c4"/><text x="201" y="381.5" font-size="19" fill="#98a3b3">allowed</text><circle cx="297" cy="375" r="6.5" fill="#53617a"/><text x="311" y="381.5" font-size="19" fill="#98a3b3">masked (logit = −∞)</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+<title>Time per generated token with GPT-2 by context length. At 1,536 tokens it takes 143.6 ms without a cache and 12.1 ms with a KV cache, 11.8 times faster. Up to 256 tokens there is no clear gain.</title>
+<style>svg{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.b{font-weight:600}</style>
+<rect width="640" height="400" rx="16" fill="#0c111b"/>
+<text x="22" y="40" font-size="18" fill="#ecf1f8">time per</text>
+<text x="22" y="62" font-size="18" fill="#ecf1f8">generated</text>
+<text x="22" y="84" font-size="18" fill="#ecf1f8">token (ms)</text>
+<path d="M154 238H618" fill="none" stroke="#53617a" stroke-width="1.5"/>
+<text x="145" y="244" font-size="17" fill="#98a3b3" text-anchor="end">0</text>
+<path d="M154 170H494M593 170H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="145" y="176" font-size="17" fill="#98a3b3" text-anchor="end">50</text>
+<path d="M154 102H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="145" y="108" font-size="17" fill="#98a3b3" text-anchor="end">100</text>
+<path d="M154 34H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="145" y="40" font-size="17" fill="#98a3b3" text-anchor="end">150</text>
+<path d="M175 225.07L266.17 229.95L357.34 229.5L448.5 207.74L539.67 132.91L593 42.77" fill="none" stroke="#d95926" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M175 229.06L266.17 227.58L357.34 227.69L448.5 227.92L539.67 217.76L593 221.49" fill="none" stroke="#3987e5" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="175" cy="225.07" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="266.17" cy="229.95" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="357.34" cy="229.5" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="448.5" cy="207.74" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="539.67" cy="132.91" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="593" cy="42.77" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<circle cx="175" cy="229.06" r="4.5" fill="#3987e5"/>
+<circle cx="266.17" cy="227.58" r="4.5" fill="#3987e5"/>
+<circle cx="357.34" cy="227.69" r="4.5" fill="#3987e5"/>
+<circle cx="448.5" cy="227.92" r="4.5" fill="#3987e5"/>
+<circle cx="539.67" cy="217.76" r="4.5" fill="#3987e5"/>
+<circle cx="593" cy="221.49" r="4.5" fill="#3987e5"/>
+<text x="523.67" y="130.91" font-size="18" fill="#ecf1f8" text-anchor="end">no cache</text>
+<text x="543.67" y="207.76" font-size="18" fill="#ecf1f8" text-anchor="end">KV cache</text>
+<path d="M593 54.77V211.49M589 54.77h8M589 211.49h8" fill="none" stroke="#98a3b3" stroke-width="1.5"/>
+<text x="583" y="183.6" font-size="24" fill="#ecf1f8" class="b" text-anchor="end">11.8x</text>
+<text x="22" y="263" font-size="16.5" fill="#98a3b3">context (tokens)</text>
+<path d="M22 273H618M22 353H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="175" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">64</text>
+<text x="266.17" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">128</text>
+<text x="357.34" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">256</text>
+<text x="448.5" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">512</text>
+<text x="539.67" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">1,024</text>
+<text x="593" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">1,536</text>
+<text x="44" y="295" font-size="17" fill="#ecf1f8">no cache</text>
+<circle cx="29" cy="289" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
+<text x="175" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">9.5</text>
+<text x="266.17" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">5.9</text>
+<text x="357.34" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">6.3</text>
+<text x="448.5" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">22.3</text>
+<text x="539.67" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">77.3</text>
+<text x="593" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">143.6</text>
+<text x="44" y="319" font-size="17" fill="#ecf1f8">KV cache</text>
+<circle cx="29" cy="313" r="4.5" fill="#3987e5"/>
+<text x="175" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">6.6</text>
+<text x="266.17" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.7</text>
+<text x="357.34" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.6</text>
+<text x="448.5" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.4</text>
+<text x="539.67" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">14.9</text>
+<text x="593" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">12.1</text>
+<text x="22" y="343" font-size="17" fill="#ecf1f8">speedup</text>
+<text x="175" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">1.4x</text>
+<text x="266.17" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">0.8x</text>
+<text x="357.34" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">0.8x</text>
+<text x="448.5" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">3.0x</text>
+<text x="539.67" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">5.2x</text>
+<text x="593" y="343" font-size="17" fill="#ecf1f8" class="b" text-anchor="middle">11.8x</text>
+<text x="22" y="381.5" font-size="17" fill="#98a3b3">GPT-2, 86.8M parameters, CUDA, mean of 5 runs, log x-axis</text>
+</svg>

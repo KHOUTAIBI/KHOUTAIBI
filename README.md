@@ -1,102 +1,159 @@
-<h1 align="center">Hi 👋, I'm Iliass Khoutaibi</h1>
-<h3 align="center">Passionate about Applied Mathematics and Computer Science</h3>
+# Iliass Khoutaibi
 
-<p align="center">
-  <a href="https://khoutaibi.github.io"><img src="https://img.shields.io/badge/🌐_Personal_Website-khoutaibi.github.io-0e75b6?style=for-the-badge" alt="Personal Website" /></a>
-</p>
+**Research Scientist Intern at Meta FAIR**, Paris &nbsp;·&nbsp; [Website](https://khoutaibi.github.io) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/iliass-khoutaibi-408439290) &nbsp;·&nbsp; [Email](mailto:khoutaibi.iliass@gmail.com)
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=khoutaibi&label=Profile%20views&color=0e75b6&style=flat" alt="khoutaibi" />
-</p>
+I work on machine learning, with a focus on representation learning, generative models, and robotics. Previously, I was a visiting research intern at **Harvard University**, where I worked on flow matching, self-supervised learning, and large language models for medical data.
 
-## 💡 About Me
+I hold an engineering degree from **Télécom Paris** and the **MVA** master's in machine learning and computer vision from **ENS Paris-Saclay**.
 
-🎓 I'm a third-year engineering student at **Télécom Paris**, currently enrolled in the Master **MVA** research program.
-💻 I love building impactful projects using **Python**, **C++**, and exploring the depths of **machine learning research**.
-🤖 I ~am~ was also active in the **Télécom Robotics** club and enjoy working on real-world robotics challenges.
-🚀 Always eager to learn, collaborate, and tackle new technical problems!
+## Selected projects
 
-## 🧠 I'm Currently Learning
+### Robotics and control
 
-- Advanced probability & statistical modeling
-- Machine learning theory and applications
-- Robotics using Machine Learning
-- Signal processing for AI (TSIA track)
+<a href="https://github.com/KHOUTAIBI/DiffusionPolicy"><img align="left" width="340" src="assets/policy.webp" alt="Two robot policy rollouts side by side: a simulated Franka arm opens a microwave and moves a kettle, and an agent pushes a T-shaped block onto its target" /></a>
 
-## 🛠 Languages & Tools
+**[Diffusion Policy for robot manipulation](https://github.com/KHOUTAIBI/DiffusionPolicy)**<br /><sub>with [Yacine Khalil](https://github.com/YacineKhalil)</sub>
 
-**Languages**
+Imitation learning for simulated manipulation. Reimplements Diffusion Policy ([Chi et al., 2023](https://arxiv.org/abs/2303.04137)) on Franka Kitchen and PushT, with actions conditioned on low-dimensional state, and compares DDPM with [flow matching](https://arxiv.org/abs/2210.02747). Flow-matching rollouts are about 15% faster, with a slight drop in trajectory quality.
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="C" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-</p>
+<br clear="left" /><br />
 
-**Machine Learning & Data**
+<img align="left" width="340" src="assets/ur5-minimum-time.webp" alt="A UR5 arm moves between two poses while a chart shows joint torques reaching their limits" />
 
-<p>
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
-</p>
+**Minimum-time control of a robot arm**<br /><sub>MVA practical, robotics</sub>
 
-**Tools & Robotics**
+Optimal control of a UR5 under limits on joint position, velocity, acceleration and torque, by direct transcription with CasADi and IPOPT. Figure: the 1.21 s motion, with torques limited to 20&nbsp;N·m.
 
-<p>
-  <img src="https://img.shields.io/badge/ROS2-22314E?style=flat-square&logo=ros&logoColor=white" alt="ROS 2" />
-  <img src="https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white" alt="Arduino" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-</p>
+<br clear="left" /><br />
 
-## 📂 Featured Projects
+<a href="https://github.com/KHOUTAIBI/AI-games"><img align="left" width="340" src="assets/rl-agents.webp" alt="Rollouts of DQN agents in three environments: Pong, CarRacing and Breakout" /></a>
 
-| Project | Description | Tech |
-| --- | --- | --- |
-| [**MVA-2026**](https://github.com/KHOUTAIBI/MVA-2026) | Projects, practical work, and research-oriented implementations from the MVA 2026 program, covering modern machine and deep learning | PyTorch, Python |
-| [**AI-Games**](https://github.com/KHOUTAIBI/AI-games) | AI agents learning to play video games with reinforcement learning: Deep Q-Learning, PPO, and DDPG | PyTorch, TensorFlow |
-| [**NumericalAnalysis**](https://github.com/KHOUTAIBI/NumericalAnalysis) | Comprehensive Python implementations of numerical methods for integration, interpolation, and solving systems | Python, NumPy |
+**[Deep reinforcement learning for games](https://github.com/KHOUTAIBI/AI-games)**<br /><sub>team project with Clement Gili, Axel Daboust and Henri Besancenot, Télécom Paris, followed by individual coursework</sub>
 
-➡️ More on my website: **[khoutaibi.github.io](https://khoutaibi.github.io)**
+Deep Q-networks ([Mnih et al., 2013](https://arxiv.org/abs/1312.5602)) on video games, then Double DQN, SAC and PPO on MinAtar. On Asterix, [PPO](https://arxiv.org/abs/1707.06347) averages 23.3 per episode, against 0.4 for a random policy.
 
-## 🔗 Connect with Me
+<br clear="left" /><br />
 
-<p align="left">
-  <a href="https://linkedin.com/in/iliass-khoutaibi-408439290" target="blank">
-    <img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" alt="linkedin" height="30" width="40" />
-  </a>
-  <a href="https://leetcode.com/khoutaibi" target="blank">
-    <img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="leetcode" height="30" width="40" />
-  </a>
-  <a href="https://github.com/khoutaibi" target="blank">
-    <img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/github.svg" alt="github" height="30" width="40" />
-  </a>
-</p>
+### Representation learning
 
-📫 Reach me: **iliass.khoutaibi@telecom-paris.fr**
+<a href="https://github.com/KHOUTAIBI/MedicalImageAnalysis"><img align="left" width="340" src="assets/manifold-vae.webp" alt="A noisy shape is encoded as a sphere, then decoded into a smooth surface" /></a>
 
-## 📊 Stats & Activity
+**[Variational autoencoders on spheres and tori](https://github.com/KHOUTAIBI/MedicalImageAnalysis)**<br /><sub>with [Yacine Khalil](https://github.com/YacineKhalil) and [Rayane Baraka](https://github.com/Hatsingue)</sub>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=khoutaibi&show_icons=true&locale=en&layout=compact" alt="Top Langs" />
-</p>
+Autoencoders with circular, spherical or toroidal latent spaces, used to estimate the curvature of data manifolds, following [Acosta et al. (2022)](https://arxiv.org/abs/2212.10414). Figure: input, latent space and reconstruction of a trained spherical model.
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=khoutaibi&show_icons=true&locale=en" alt="GitHub Stats" />
-</p>
+<br clear="left" /><br />
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=khoutaibi" alt="GitHub Streak" />
-</p>
+### Generative models
 
----
+<a href="https://github.com/KHOUTAIBI/GenerativeImageModeling"><img align="left" width="340" src="assets/guided-diffusion.webp" alt="Two portraits with noise and a missing square are restored step by step by a diffusion model, next to the ground truth" /></a>
 
-> ⚡ _Fun fact_: I enjoy reimplementing things in C++.
+**[Guided diffusion for inverse problems](https://github.com/KHOUTAIBI/GenerativeImageModeling)**<br /><sub>with [Iliass Lasri](https://github.com/iliasslasri)</sub>
+
+Image restoration with a pretrained diffusion model and no task-specific training. Implements DPS ([Chung et al., 2022](https://arxiv.org/abs/2209.14687)) and PiGDM ([Song et al., 2023](https://openreview.net/forum?id=9_gsMA8MRKQ)). Figure: noise and a missing square are removed with PiGDM. Mean PSNR is 31.8&nbsp;dB over 16 FFHQ images.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/MolecularGraphCaptioning"><img align="left" width="340" src="assets/molecule.webp" alt="Rotating ball-and-stick model of caffeine, with carbon, nitrogen, oxygen and hydrogen atoms colour coded" /></a>
+
+**[Molecular graph captioning](https://github.com/KHOUTAIBI/MolecularGraphCaptioning)**<br /><sub>Kaggle challenge</sub>
+
+Generates text descriptions of molecular graphs. A graph network ([GINE](https://arxiv.org/abs/1905.12265)) retrieves the nearest of 31,008 training molecules, and a fine-tuned [T5](https://arxiv.org/abs/1910.10683) model writes a new caption from theirs. BLEU is 0.37 on 1,000 validation molecules. Figure: caffeine, for illustration.
+
+<br clear="left" /><br />
+
+### Language models
+
+<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency"><img align="left" width="340" src="assets/kv-cache.svg" alt="Line chart of time per generated token against context length for GPT-2: at 1,536 tokens it takes 143.6 ms without a cache and 12.1 ms with a KV cache, with no clear gain up to 256 tokens" /></a>
+
+**[KV cache and LoRA](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency)**<br /><sub>course assignment, built on minGPT by [Andrej Karpathy](https://github.com/karpathy)</sub>
+
+A key-value cache and [LoRA](https://arxiv.org/abs/2106.09685) adapters for small GPT models. At 1,536 tokens of context, one decoding step takes 12&nbsp;ms with the cache and 144&nbsp;ms without. On a sorting task, LoRA raises accuracy on longer, unseen sequences from 0% to 94.7%.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/gpu_llm_flash-attention"><img align="left" width="340" src="assets/flash-attention.svg" alt="Isometric view of a tiled attention matrix, computed one tile at a time with an outer loop over queries and an inner loop over keys" /></a>
+
+**[FlashAttention-2 in Triton](https://github.com/KHOUTAIBI/gpu_llm_flash-attention)**<br /><sub>course assignment, fork of the repository by [Marc Lelarge](https://github.com/mlelarge)</sub>
+
+Exact attention with memory linear in sequence length, as Triton GPU kernels for the forward and backward passes ([Dao, 2023](https://arxiv.org/abs/2307.08691)). At 16,384 tokens, the forward pass takes 78&nbsp;ms against 133&nbsp;ms for the attention built into PyTorch.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/controlled-LLM-generation"><img align="left" width="340" src="assets/decoding.svg" alt="Constrained decoding of a JSON object: at each of five steps a finite state machine masks the tokens that would break the pattern" /></a>
+
+**[Constrained decoding](https://github.com/KHOUTAIBI/controlled-LLM-generation)**<br /><sub>course assignment</sub>
+
+Control of language model output: decoding constrained by a regular expression through a token-level automaton ([Willard and Louf, 2023](https://arxiv.org/abs/2307.09702)), selection among sampled programs, and repair of Rust code from verifier errors.
+
+<br clear="left" /><br />
+
+### Geometry and shape
+
+<img align="left" width="340" src="assets/rna-segmentation.webp" alt="Two rotating RNA surfaces with the same colours: ground truth labels and labels predicted by PointNet" />
+
+**Segmentation of RNA surfaces**<br /><sub>MVA practical, geometric deep learning</sub>
+
+PointNet assigns a nucleotide index, out of 260, to every vertex of a molecular surface. Test accuracy is 67% over 13 unseen surfaces. Figure: the best of them, with 84% of vertices correct.
+
+<br clear="left" /><br />
+
+<img align="left" width="340" src="assets/shape-geodesic.webp" alt="A fish outline deforms into a taller fish while the grid around it bends" />
+
+**Shape matching by geodesic shooting**<br /><sub>MVA practical, shape analysis</sub>
+
+Diffeomorphic matching of two shapes from 24 landmarks. The initial momentum of a Hamiltonian system is optimized so that its flow carries one shape onto the other. Height and colour: local change of area.
+
+<br clear="left" /><br />
+
+### Remote sensing and inverse problems
+
+<img align="left" width="340" src="assets/insar-canyon.webp" alt="Interference fringes over the Grand Canyon rise into a terrain model with the Colorado River" />
+
+**Radar interferometry over the Grand Canyon**<br /><sub>MVA practical, satellite imaging</sub>
+
+Registration, orbital fringe removal and multi-looking of two TerraSAR-X images. Figure: the phase difference, unwrapped into terrain height. One fringe is 136&nbsp;m. [Interactive 3D model](assets/insar-canyon.stl)
+
+<br clear="left" /><br />
+
+<img align="left" width="340" src="assets/stereo-city.webp" alt="A satellite image rises into a 3D model of a district with apartment blocks" />
+
+**Stereo reconstruction from satellite images**<br /><sub>MVA practical, satellite imaging</sub>
+
+Semi-global matching with a census cost, sub-pixel refinement and a left-right check, applied to a WorldView-3 pair over Buenos Aires. Heights follow from the camera models. [Interactive 3D model](assets/stereo-city.stl)
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/Hyperspectral-Unmixing-PnP"><img align="left" width="340" src="assets/unmixing.webp" alt="An aerial scene separates into layers for trees, water, roads and soil" /></a>
+
+**[Hyperspectral unmixing with a learned prior](https://github.com/KHOUTAIBI/Hyperspectral-Unmixing-PnP)**<br /><sub>with [Enzo Azzoug](https://github.com/eazzoug)</sub>
+
+Estimates the materials in each pixel of the Jasper Ridge scene from known spectra. Proximal gradient descent uses a gradient-step denoiser ([Hurault et al., 2021](https://arxiv.org/abs/2110.03220)), fine-tuned on synthetic maps, as the prior. Figure: estimated abundance maps.
+
+<br clear="left" /><br />
+
+### Graphs and time series
+
+<a href="https://github.com/KHOUTAIBI/timeseries-graph-learning"><img align="left" width="340" src="assets/weather-graph.webp" alt="A 3D map of Brittany with arcs between weather stations linked by the model" /></a>
+
+**[Graph learning from time series](https://github.com/KHOUTAIBI/timeseries-graph-learning)**<br /><sub>with [Rayane Baraka](https://github.com/Hatsingue)</sub>
+
+Infers a graph from signals by constraining its spectrum ([Kumar et al., 2019](https://arxiv.org/abs/1904.09792)). The links learned from one month of temperatures at 51 stations follow geography: distance alone predicts them with an AUC of 0.95.
+
+<br clear="left" /><br />
+
+### Other code
+
+- [Interpretability of latent diffusion for time series](https://github.com/KHOUTAIBI/Iliass_Khoutaibi_Theo_Basseras_Team_1_TimeLDM), with Théo Basséras: TimeLDM ([Qian et al., 2024](https://arxiv.org/abs/2407.04211)) on synthetic signals, with saliency, counterfactual and Sobol analysis of the latents
+- [Representation learning labs](https://github.com/KHOUTAIBI/Representation-Learning-Computer-Vision): vision transformers, masked token modelling, domain adaptation, adversarial examples, explanations of medical image classifiers
+- [Signal processing and deep learning labs](https://github.com/KHOUTAIBI/AI-DeepLearning): spectral estimation, Kalman filtering, source separation, generative adversarial networks
+- [Numerical methods](https://github.com/KHOUTAIBI/NumericalAnalysis): Euler and Runge-Kutta solvers in C++ and Python, applied to a carbon-cycle model
+- [Motor control in ROS 2](https://github.com/KHOUTAIBI/ROS2_master_slave): one motor tracks the position of another over a serial link
+- [Competitive programming in C++](https://github.com/KHOUTAIBI/programming-contest-cpp): graph search, flows, dynamic programming
+- [MVA-2026](https://github.com/KHOUTAIBI/MVA-2026): index of coursework and project repositories
+
+Figures are generated from project outputs by [these scripts](assets/src); data sources are credited [here](assets/src/data/README.md).
+
+## Tools
+
+Python, C++, PyTorch, TensorFlow, ROS 2, MuJoCo, Gymnasium, OpenCV, Linux
