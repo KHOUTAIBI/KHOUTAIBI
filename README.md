@@ -1,6 +1,6 @@
 # Iliass Khoutaibi
 
-**Research Scientist Intern at Meta FAIR**, Paris &nbsp;·&nbsp; [Website](https://khoutaibi.github.io) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/iliass-khoutaibi-408439290) &nbsp;·&nbsp; [Email](mailto:khoutaibi.iliass@gmail.com)
+**Research Scientist Intern at Meta FAIR**, Paris &nbsp;·&nbsp; [Website](https://khoutaibi.github.io) &nbsp;·&nbsp; [Google Scholar](https://scholar.google.com/citations?user=xEnIxVEAAAAJ&hl=en) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/iliass-khoutaibi-408439290) &nbsp;·&nbsp; [Email](mailto:khoutaibi.iliass@gmail.com)
 
 I work on machine learning, with a focus on representation learning, generative models, and robotics. Previously, I was a visiting research intern at **Harvard University**, where I worked on flow matching, self-supervised learning, and large language models for medical data.
 
@@ -136,11 +136,19 @@ Generates text descriptions of molecular graphs. A graph network ([GINE](https:/
 
 ### Language models
 
-<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency"><img align="left" width="340" src="assets/kv-cache.svg" alt="Line chart of time per generated token against context length for GPT-2: at 1,536 tokens it takes 143.6 ms without a cache and 12.1 ms with a KV cache, with no clear gain up to 256 tokens" /></a>
+<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache"><img align="left" width="340" src="assets/kv-cache.svg" alt="As each token arrives, the uncached model recomputes all keys and values. The cached model appends only the new pair." /></a>
 
-**[KV cache and LoRA](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency)**<br /><sub>course assignment, built on minGPT by [Andrej Karpathy](https://github.com/karpathy)</sub>
+**[KV caching for autoregressive decoding](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache)**<br /><sub>course assignment, built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
 
-A key-value cache and [LoRA](https://arxiv.org/abs/2106.09685) adapters for small GPT models. At 1,536 tokens of context, one decoding step takes 12&nbsp;ms with the cache and 144&nbsp;ms without. On a sorting task, LoRA raises accuracy on longer, unseen sequences from 0% to 94.7%.
+Each attention layer reuses the keys and values of earlier tokens, so only the newest token needs a forward pass. At 1,536 tokens of context, the [GPT-2 benchmark](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/benchmark_kv.txt#L17-L25) recorded about 12&nbsp;ms per decoding step with the cache and 144&nbsp;ms without.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora"><img align="left" width="340" src="assets/lora.svg" alt="Two thin matrices form the low-rank update ΔW = ABᵀ, which is added to the frozen weights W." /></a>
+
+**[LoRA for sequence sorting](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora)**<br /><sub>course assignment, built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
+
+GPT-nano sorted 99.4% of six-digit sequences correctly but failed on ten digits. With the base weights frozen, training rank-8 [LoRA](https://arxiv.org/abs/2106.09685) adapters on ten-digit sequences raised [exact-match accuracy](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/demo_sort_lora.txt#L17-L54) from 0% to 94.7% (4,735 of 5,000 test examples).
 
 <br clear="left" /><br />
 

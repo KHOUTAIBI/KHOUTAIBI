@@ -4,7 +4,7 @@ Standard library only. Each tile is a 640x400 SVG whose markup is a complete sta
 algorithm it is added in CSS, for readers who have not asked for reduced motion. Amber marks what is active.
 """
 from html import escape
-from math import cos, hypot, log2, pi, sin
+from math import cos, hypot, pi, sin
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent
@@ -386,47 +386,67 @@ def flash_attention():
 # ------------------------------------------------------------------ KV cache
 
 def kv_cache():
-    """Milliseconds for one generation step of GPT-2, measured by kv_cache/benchmark.py in
-    github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency: a forward pass over the whole context without a cache,
-    or over the newest token alone when the keys and values of the earlier tokens are cached."""
+    """GPT-2 (86.8M parameters), results/20260321_162915/benchmark_kv.txt in LLM-kv-cache-LoRA-efficiency.
+
+    Each step compares the whole prefix with a single token after prefill. The benchmark
+    averages five CUDA runs without explicit synchronization, so times are approximate.
+    The eight-token example above the measurements illustrates projection work only.
+    """
     context = [64, 128, 256, 512, 1024, 1536]
     plain = [9.51, 5.92, 6.25, 22.25, 77.27, 143.55]
     cached = [6.57, 7.66, 7.58, 7.41, 14.88, 12.14]
-    speedup = [a / b for a, b in zip(plain, cached)]
-    warm = "#d95926"  # checked against BLUE for colour-vision deficiency on this background
-    t = Tile("kv-cache", "Time per generated token with GPT-2 by context length. At 1,536 tokens it takes 143.6 ms "
-                         "without a cache and 12.1 ms with a KV cache, 11.8 times faster. Up to 256 tokens there is "
-                         "no clear gain.")
-    X = lambda tokens: 175 + 418 * (log2(tokens) - 6) / (log2(1536) - 6)
-    Y = lambda ms: 238 - 1.36 * ms
-    hollow = lambda x, y: circle(x, y, 6, TILE, warm, 2.5)  # keeps both series visible where the timings coincide
-    solid = lambda x, y: circle(x, y, 4.5, BLUE)
+    t = Tile("kv-cache", "Without a cache, every step computes keys and values for all tokens. "
+             "With a cache, only the newest pair is computed. Approximate GPT-2 step time at 1,536 "
+             "tokens falls from 143.6 to 12.1 ms.", seconds=10, start=8.2)
 
-    for i, s in enumerate(("time per", "generated", "token (ms)")):
-        t.add(text(22, Y(150) + 6 + 22 * i, s, 18))
-    for v in (0, 50, 100, 150):
-        y = num(Y(v))
-        gap = f"H494M593 {y}" if v == 50 else ""  # room for the speedup, between the curve and the bracket
-        t.add(line(f"M154 {y}{gap}H618", LINE if v else EDGE), text(145, Y(v) + 6, str(v), 17, MUTED, **RIGHT))
-    curves = [[(X(c), Y(ms)) for c, ms in zip(context, series)] for series in (plain, cached)]
-    t.add(*(line(path(p), color, 2.5, stroke_linejoin="round") for p, color in zip(curves, (warm, BLUE))),
-          *(hollow(*p) for p in curves[0]), *(solid(*p) for p in curves[1]))
-    x, top, bottom = X(1536), num(Y(plain[-1]) + 12), num(Y(cached[-1]) - 10)
-    t.add(text(X(1024) - 16, Y(77.27) - 2, "no cache", 18, **RIGHT),
-          text(X(1024) + 4, Y(14.88) - 10, "KV cache", 18, **RIGHT),
-          line(f"M{num(x)} {top}V{bottom}M{num(x - 4)} {top}h8M{num(x - 4)} {bottom}h8", MUTED),
-          text(x - 10, Y(40), "11.8x", 24, cls="b", **RIGHT))
+    # In each lane the upper bar is a key and the lower bar its value.
+    t.add(text(22, 36, "Keys and values", 23, cls="b"),
+          block(297, 21, 25, 15, AMBER, AMBER, 3), text(332, 36, "computed", 20),
+          block(477, 21, 25, 15, TEAL, "#103440", 3), text(512, 36, "reused", 20))
+    for label, y in (("No cache", 106), ("KV cache", 180)):
+        t.add(text(22, y + 6, label, 21, cls="b"), text(165, y + 5, "K", 19, MUTED, **MID),
+              text(165, y + 32, "V", 19, MUTED, **MID))
+    t.add(text(22, 76, "Token", 19, MUTED), text(22, 212, "1 computed", 19, MUTED))
 
-    # the measured numbers, set under their points
-    t.add(text(22, 263, "context (tokens)", 16.5, MUTED), line("M22 273H618M22 353H618"),
-          *(text(X(c), 263, f"{c:,}", 17, MUTED, **MID) for c in context))
-    rows = ((295, "no cache", plain, hollow), (319, "KV cache", cached, solid), (343, "speedup", speedup, None))
-    for y, name, values, mark in rows:
-        t.add(text(44 if mark else 22, y, name, 17), mark(29, y - 6) if mark else "")
-        for c, v in zip(context, values):
-            value = f"{v + 1e-9:.1f}" + ("" if mark else "x")  # the small offset rounds halves up
-            t.add(text(X(c), y, value, 17, cls=None if mark or c < 1536 else "b", **MID))
-    t.add(text(22, 381.5, "GPT-2, 86.8M parameters, CUDA, mean of 5 runs, log x-axis", 17, MUTED))
+    # Start with a two-token prefix. All the uncached projections update together.
+    times = [.2 + i * 1.45 for i in range(6)] + [9.95]
+    steps = {n: (a, b) for n, (a, b) in enumerate(zip(times, times[1:]), 3)}
+    for n, (at, end) in steps.items():
+        active = t.show((at, end), d=.14)
+        t.add(text(22, 138, f"{n} computed", 19, MUTED, cls=active, opacity=int(n == 8)))
+    for i in range(1, 9):
+        x = 186 + (i - 1) * 55
+        t.add(text(x + 23, 76, str(i), 19, MUTED, **MID))
+        for y in (94, 168):
+            t.add(*(block(x, y + dy, 46, 22, LINE, PANEL, 4) for dy in (0, 27)))
+
+        def pair(y, stroke, fill, animation, visible):
+            bars = (block(x, y + dy, 46, 22, stroke, fill, 4) for dy in (0, 27))
+            return el("g", *bars, cls=animation, opacity=int(visible))
+
+        # Highlight the latest token. Its key and value are appended to the cache.
+        if i >= 3:
+            at, end = steps[i]
+            t.add(text(x + 23, 76, str(i), 19, AMBER, cls="b " + t.show((at, end), d=.14),
+                       opacity=int(i == 8), **MID),
+                  pair(168, AMBER, AMBER, t.show((at + .15, end), d=.22), i == 8))
+        if i < 8:
+            reuse = steps[max(3, i + 1)][0]
+            t.add(pair(168, TEAL, "#103440", t.show((reuse, times[-1]), d=.16), True))
+        recompute = [(a + .15, b) for n, (a, b) in steps.items() if n >= i]
+        t.add(pair(94, AMBER, AMBER, t.show(*recompute, d=.22), True))
+
+    # Timings use real context lengths, independently of the decoding illustration.
+    t.add(line("M22 236H618"), text(22, 267, "GPT-2 decoding step (ms)", 21, cls="b"),
+          text(618, 267, f"{plain[-1] / cached[-1]:.1f}× at 1,536 tokens", 20, TEAL, cls="b", **RIGHT))
+    for y, label in ((301, "Tokens"), (338, "No cache"), (372, "KV cache")):
+        t.add(text(22, y, label, 19, MUTED if y == 301 else FG))
+    t.add(line("M22 313H618"))
+    for j, (length, a, b) in enumerate(zip(context, plain, cached)):
+        x = 169 + 82 * j
+        t.add(text(x, 301, f"{length:,}", 19, MUTED, **MID))
+        for y, ms in ((338, a), (372, b)):
+            t.add(text(x, y, f"{ms + 1e-9:.1f}", 20, cls="b" if length == 1536 else None, **MID))
     t.save()
 
 

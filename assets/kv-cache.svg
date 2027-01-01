@@ -1,66 +1,116 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
-<title>Time per generated token with GPT-2 by context length. At 1,536 tokens it takes 143.6 ms without a cache and 12.1 ms with a KV cache, 11.8 times faster. Up to 256 tokens there is no clear gain.</title>
-<style>svg{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.b{font-weight:600}</style>
+<title>Without a cache, every step computes keys and values for all tokens. With a cache, only the newest pair is computed. Approximate GPT-2 step time at 1,536 tokens falls from 143.6 to 12.1 ms.</title>
+<style>svg{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.b{font-weight:600}@media (prefers-reduced-motion:no-preference){.k0{animation:k0 10s ease-in-out -8.2s infinite}@keyframes k0{0%{opacity:0}2%{opacity:0}3.4%{opacity:1}15.1%{opacity:1}16.5%{opacity:0}100%{opacity:0}}.k1{animation:k1 10s ease-in-out -8.2s infinite}@keyframes k1{0%{opacity:0}16.5%{opacity:0}17.9%{opacity:1}29.6%{opacity:1}31%{opacity:0}100%{opacity:0}}.k2{animation:k2 10s ease-in-out -8.2s infinite}@keyframes k2{0%{opacity:0}31%{opacity:0}32.4%{opacity:1}44.1%{opacity:1}45.5%{opacity:0}100%{opacity:0}}.k3{animation:k3 10s ease-in-out -8.2s infinite}@keyframes k3{0%{opacity:0}45.5%{opacity:0}46.9%{opacity:1}58.6%{opacity:1}60%{opacity:0}100%{opacity:0}}.k4{animation:k4 10s ease-in-out -8.2s infinite}@keyframes k4{0%{opacity:0}60%{opacity:0}61.4%{opacity:1}73.1%{opacity:1}74.5%{opacity:0}100%{opacity:0}}.k5{animation:k5 10s ease-in-out -8.2s infinite}@keyframes k5{0%{opacity:0}74.5%{opacity:0}75.9%{opacity:1}98.1%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k6{animation:k6 10s ease-in-out -8.2s infinite}@keyframes k6{0%{opacity:0}2%{opacity:0}3.6%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k7{animation:k7 10s ease-in-out -8.2s infinite}@keyframes k7{0%{opacity:0}3.5%{opacity:0}5.7%{opacity:1}14.3%{opacity:1}16.5%{opacity:0}18%{opacity:0}20.2%{opacity:1}28.8%{opacity:1}31%{opacity:0}32.5%{opacity:0}34.7%{opacity:1}43.3%{opacity:1}45.5%{opacity:0}47%{opacity:0}49.2%{opacity:1}57.8%{opacity:1}60%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k8{animation:k8 10s ease-in-out -8.2s infinite}@keyframes k8{0%{opacity:0}3.5%{opacity:0}5.7%{opacity:1}14.3%{opacity:1}16.5%{opacity:0}100%{opacity:0}}.k9{animation:k9 10s ease-in-out -8.2s infinite}@keyframes k9{0%{opacity:0}16.5%{opacity:0}18.1%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k10{animation:k10 10s ease-in-out -8.2s infinite}@keyframes k10{0%{opacity:0}18%{opacity:0}20.2%{opacity:1}28.8%{opacity:1}31%{opacity:0}100%{opacity:0}}.k11{animation:k11 10s ease-in-out -8.2s infinite}@keyframes k11{0%{opacity:0}31%{opacity:0}32.6%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k12{animation:k12 10s ease-in-out -8.2s infinite}@keyframes k12{0%{opacity:0}18%{opacity:0}20.2%{opacity:1}28.8%{opacity:1}31%{opacity:0}32.5%{opacity:0}34.7%{opacity:1}43.3%{opacity:1}45.5%{opacity:0}47%{opacity:0}49.2%{opacity:1}57.8%{opacity:1}60%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k13{animation:k13 10s ease-in-out -8.2s infinite}@keyframes k13{0%{opacity:0}32.5%{opacity:0}34.7%{opacity:1}43.3%{opacity:1}45.5%{opacity:0}100%{opacity:0}}.k14{animation:k14 10s ease-in-out -8.2s infinite}@keyframes k14{0%{opacity:0}45.5%{opacity:0}47.1%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k15{animation:k15 10s ease-in-out -8.2s infinite}@keyframes k15{0%{opacity:0}32.5%{opacity:0}34.7%{opacity:1}43.3%{opacity:1}45.5%{opacity:0}47%{opacity:0}49.2%{opacity:1}57.8%{opacity:1}60%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k16{animation:k16 10s ease-in-out -8.2s infinite}@keyframes k16{0%{opacity:0}47%{opacity:0}49.2%{opacity:1}57.8%{opacity:1}60%{opacity:0}100%{opacity:0}}.k17{animation:k17 10s ease-in-out -8.2s infinite}@keyframes k17{0%{opacity:0}60%{opacity:0}61.6%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k18{animation:k18 10s ease-in-out -8.2s infinite}@keyframes k18{0%{opacity:0}47%{opacity:0}49.2%{opacity:1}57.8%{opacity:1}60%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k19{animation:k19 10s ease-in-out -8.2s infinite}@keyframes k19{0%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}100%{opacity:0}}.k20{animation:k20 10s ease-in-out -8.2s infinite}@keyframes k20{0%{opacity:0}74.5%{opacity:0}76.1%{opacity:1}97.9%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k21{animation:k21 10s ease-in-out -8.2s infinite}@keyframes k21{0%{opacity:0}61.5%{opacity:0}63.7%{opacity:1}72.3%{opacity:1}74.5%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}.k22{animation:k22 10s ease-in-out -8.2s infinite}@keyframes k22{0%{opacity:0}76%{opacity:0}78.2%{opacity:1}97.3%{opacity:1}99.5%{opacity:0}100%{opacity:0}}}</style>
 <rect width="640" height="400" rx="16" fill="#0c111b"/>
-<text x="22" y="40" font-size="18" fill="#ecf1f8">time per</text>
-<text x="22" y="62" font-size="18" fill="#ecf1f8">generated</text>
-<text x="22" y="84" font-size="18" fill="#ecf1f8">token (ms)</text>
-<path d="M154 238H618" fill="none" stroke="#53617a" stroke-width="1.5"/>
-<text x="145" y="244" font-size="17" fill="#98a3b3" text-anchor="end">0</text>
-<path d="M154 170H494M593 170H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
-<text x="145" y="176" font-size="17" fill="#98a3b3" text-anchor="end">50</text>
-<path d="M154 102H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
-<text x="145" y="108" font-size="17" fill="#98a3b3" text-anchor="end">100</text>
-<path d="M154 34H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
-<text x="145" y="40" font-size="17" fill="#98a3b3" text-anchor="end">150</text>
-<path d="M175 225.07L266.17 229.95L357.34 229.5L448.5 207.74L539.67 132.91L593 42.77" fill="none" stroke="#d95926" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M175 229.06L266.17 227.58L357.34 227.69L448.5 227.92L539.67 217.76L593 221.49" fill="none" stroke="#3987e5" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="175" cy="225.07" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="266.17" cy="229.95" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="357.34" cy="229.5" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="448.5" cy="207.74" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="539.67" cy="132.91" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="593" cy="42.77" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<circle cx="175" cy="229.06" r="4.5" fill="#3987e5"/>
-<circle cx="266.17" cy="227.58" r="4.5" fill="#3987e5"/>
-<circle cx="357.34" cy="227.69" r="4.5" fill="#3987e5"/>
-<circle cx="448.5" cy="227.92" r="4.5" fill="#3987e5"/>
-<circle cx="539.67" cy="217.76" r="4.5" fill="#3987e5"/>
-<circle cx="593" cy="221.49" r="4.5" fill="#3987e5"/>
-<text x="523.67" y="130.91" font-size="18" fill="#ecf1f8" text-anchor="end">no cache</text>
-<text x="543.67" y="207.76" font-size="18" fill="#ecf1f8" text-anchor="end">KV cache</text>
-<path d="M593 54.77V211.49M589 54.77h8M589 211.49h8" fill="none" stroke="#98a3b3" stroke-width="1.5"/>
-<text x="583" y="183.6" font-size="24" fill="#ecf1f8" class="b" text-anchor="end">11.8x</text>
-<text x="22" y="263" font-size="16.5" fill="#98a3b3">context (tokens)</text>
-<path d="M22 273H618M22 353H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
-<text x="175" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">64</text>
-<text x="266.17" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">128</text>
-<text x="357.34" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">256</text>
-<text x="448.5" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">512</text>
-<text x="539.67" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">1,024</text>
-<text x="593" y="263" font-size="17" fill="#98a3b3" text-anchor="middle">1,536</text>
-<text x="44" y="295" font-size="17" fill="#ecf1f8">no cache</text>
-<circle cx="29" cy="289" r="6" fill="#0c111b" stroke="#d95926" stroke-width="2.5"/>
-<text x="175" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">9.5</text>
-<text x="266.17" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">5.9</text>
-<text x="357.34" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">6.3</text>
-<text x="448.5" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">22.3</text>
-<text x="539.67" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">77.3</text>
-<text x="593" y="295" font-size="17" fill="#ecf1f8" text-anchor="middle">143.6</text>
-<text x="44" y="319" font-size="17" fill="#ecf1f8">KV cache</text>
-<circle cx="29" cy="313" r="4.5" fill="#3987e5"/>
-<text x="175" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">6.6</text>
-<text x="266.17" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.7</text>
-<text x="357.34" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.6</text>
-<text x="448.5" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">7.4</text>
-<text x="539.67" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">14.9</text>
-<text x="593" y="319" font-size="17" fill="#ecf1f8" text-anchor="middle">12.1</text>
-<text x="22" y="343" font-size="17" fill="#ecf1f8">speedup</text>
-<text x="175" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">1.4x</text>
-<text x="266.17" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">0.8x</text>
-<text x="357.34" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">0.8x</text>
-<text x="448.5" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">3.0x</text>
-<text x="539.67" y="343" font-size="17" fill="#ecf1f8" text-anchor="middle">5.2x</text>
-<text x="593" y="343" font-size="17" fill="#ecf1f8" class="b" text-anchor="middle">11.8x</text>
-<text x="22" y="381.5" font-size="17" fill="#98a3b3">GPT-2, 86.8M parameters, CUDA, mean of 5 runs, log x-axis</text>
+<text x="22" y="36" font-size="23" fill="#ecf1f8" class="b">Keys and values</text>
+<rect x="297" y="21" width="25" height="15" rx="3" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/>
+<text x="332" y="36" font-size="20" fill="#ecf1f8">computed</text>
+<rect x="477" y="21" width="25" height="15" rx="3" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/>
+<text x="512" y="36" font-size="20" fill="#ecf1f8">reused</text>
+<text x="22" y="112" font-size="21" fill="#ecf1f8" class="b">No cache</text>
+<text x="165" y="111" font-size="19" fill="#98a3b3" text-anchor="middle">K</text>
+<text x="165" y="138" font-size="19" fill="#98a3b3" text-anchor="middle">V</text>
+<text x="22" y="186" font-size="21" fill="#ecf1f8" class="b">KV cache</text>
+<text x="165" y="185" font-size="19" fill="#98a3b3" text-anchor="middle">K</text>
+<text x="165" y="212" font-size="19" fill="#98a3b3" text-anchor="middle">V</text>
+<text x="22" y="76" font-size="19" fill="#98a3b3">Token</text>
+<text x="22" y="212" font-size="19" fill="#98a3b3">1 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k0" opacity="0">3 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k1" opacity="0">4 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k2" opacity="0">5 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k3" opacity="0">6 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k4" opacity="0">7 computed</text>
+<text x="22" y="138" font-size="19" fill="#98a3b3" class="k5" opacity="1">8 computed</text>
+<text x="209" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">1</text>
+<rect x="186" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="186" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="186" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="186" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k6" opacity="1"><rect x="186" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="186" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k7" opacity="1"><rect x="186" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="186" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="264" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">2</text>
+<rect x="241" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="241" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="241" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="241" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<g class="k6" opacity="1"><rect x="241" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="241" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k7" opacity="1"><rect x="241" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="241" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="319" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">3</text>
+<rect x="296" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="296" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="296" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="296" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="319" y="76" font-size="19" fill="#f2b24a" class="b k0" opacity="0" text-anchor="middle">3</text>
+<g class="k8" opacity="0"><rect x="296" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="296" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k9" opacity="1"><rect x="296" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="296" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k7" opacity="1"><rect x="296" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="296" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="374" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">4</text>
+<rect x="351" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="351" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="351" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="351" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="374" y="76" font-size="19" fill="#f2b24a" class="b k1" opacity="0" text-anchor="middle">4</text>
+<g class="k10" opacity="0"><rect x="351" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="351" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k11" opacity="1"><rect x="351" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="351" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k12" opacity="1"><rect x="351" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="351" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="429" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">5</text>
+<rect x="406" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="406" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="406" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="406" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="429" y="76" font-size="19" fill="#f2b24a" class="b k2" opacity="0" text-anchor="middle">5</text>
+<g class="k13" opacity="0"><rect x="406" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="406" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k14" opacity="1"><rect x="406" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="406" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k15" opacity="1"><rect x="406" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="406" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="484" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">6</text>
+<rect x="461" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="461" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="461" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="461" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="484" y="76" font-size="19" fill="#f2b24a" class="b k3" opacity="0" text-anchor="middle">6</text>
+<g class="k16" opacity="0"><rect x="461" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="461" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k17" opacity="1"><rect x="461" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="461" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k18" opacity="1"><rect x="461" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="461" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="539" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">7</text>
+<rect x="516" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="516" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="516" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="516" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="539" y="76" font-size="19" fill="#f2b24a" class="b k4" opacity="0" text-anchor="middle">7</text>
+<g class="k19" opacity="0"><rect x="516" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="516" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k20" opacity="1"><rect x="516" y="168" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/><rect x="516" y="195" width="46" height="22" rx="4" fill="#103440" stroke="#2bb6c4" stroke-width="1.5"/></g>
+<g class="k21" opacity="1"><rect x="516" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="516" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<text x="594" y="76" font-size="19" fill="#98a3b3" text-anchor="middle">8</text>
+<rect x="571" y="94" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="571" y="121" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="571" y="168" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<rect x="571" y="195" width="46" height="22" rx="4" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="594" y="76" font-size="19" fill="#f2b24a" class="b k5" opacity="1" text-anchor="middle">8</text>
+<g class="k22" opacity="1"><rect x="571" y="168" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="571" y="195" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<g class="k22" opacity="1"><rect x="571" y="94" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/><rect x="571" y="121" width="46" height="22" rx="4" fill="#f2b24a" stroke="#f2b24a" stroke-width="1.5"/></g>
+<path d="M22 236H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="22" y="267" font-size="21" fill="#ecf1f8" class="b">GPT-2 decoding step (ms)</text>
+<text x="618" y="267" font-size="20" fill="#2bb6c4" class="b" text-anchor="end">11.8× at 1,536 tokens</text>
+<text x="22" y="301" font-size="19" fill="#98a3b3">Tokens</text>
+<text x="22" y="338" font-size="19" fill="#ecf1f8">No cache</text>
+<text x="22" y="372" font-size="19" fill="#ecf1f8">KV cache</text>
+<path d="M22 313H618" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<text x="169" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">64</text>
+<text x="169" y="338" font-size="20" fill="#ecf1f8" text-anchor="middle">9.5</text>
+<text x="169" y="372" font-size="20" fill="#ecf1f8" text-anchor="middle">6.6</text>
+<text x="251" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">128</text>
+<text x="251" y="338" font-size="20" fill="#ecf1f8" text-anchor="middle">5.9</text>
+<text x="251" y="372" font-size="20" fill="#ecf1f8" text-anchor="middle">7.7</text>
+<text x="333" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">256</text>
+<text x="333" y="338" font-size="20" fill="#ecf1f8" text-anchor="middle">6.3</text>
+<text x="333" y="372" font-size="20" fill="#ecf1f8" text-anchor="middle">7.6</text>
+<text x="415" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">512</text>
+<text x="415" y="338" font-size="20" fill="#ecf1f8" text-anchor="middle">22.3</text>
+<text x="415" y="372" font-size="20" fill="#ecf1f8" text-anchor="middle">7.4</text>
+<text x="497" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">1,024</text>
+<text x="497" y="338" font-size="20" fill="#ecf1f8" text-anchor="middle">77.3</text>
+<text x="497" y="372" font-size="20" fill="#ecf1f8" text-anchor="middle">14.9</text>
+<text x="579" y="301" font-size="19" fill="#98a3b3" text-anchor="middle">1,536</text>
+<text x="579" y="338" font-size="20" fill="#ecf1f8" class="b" text-anchor="middle">143.6</text>
+<text x="579" y="372" font-size="20" fill="#ecf1f8" class="b" text-anchor="middle">12.1</text>
 </svg>
