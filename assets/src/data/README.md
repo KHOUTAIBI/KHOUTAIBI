@@ -13,12 +13,14 @@ Small extracts of project outputs, used by the scripts in `assets/src`.
 | `maskgit.npz` | Token grids and decoded images over 20 steps | Masked autoencoder notebook with course weights; models trained on MNIST (LeCun, Cortes, Burges) |
 | `rna.npz` | RNA surface (4LT8, chain RB), labels and predictions | MIT licence, © 2019 Adrien Poulenard, Marie-Julie Rakotosaona, Yann Ponty, Maks Ovsjanikov |
 | `ur5.npz` | Trajectory, torques and simplified link meshes | UR5 model from example-robot-data (BSD 3-Clause) |
+| `pinocchio.npz` | TIAGo poses, twists and position errors, cube poses, cart-pole LQR and PPO trajectories | [MVA robotics replay](https://github.com/KHOUTAIBI/MVA-2026/blob/main/Robotics/replay.py) with the [course models](https://github.com/ajsat/2025_mva_robotics_exercises), PAL Robotics’ TIAGo via example-robot-data and a [retrained PPO policy](https://github.com/KHOUTAIBI/MVA-2026/blob/main/Robotics/pendulum.py) in Gymnasium’s MuJoCo InvertedPendulum-v4. The animation uses schematic links. |
 | `unmixing.npz` | Estimated abundance maps | Jasper Ridge scene, AVIRIS, NASA/JPL |
 | `vae_sphere.npz` | Input, latent points and reconstruction | Synthetic data from MedicalImageAnalysis |
 | `weather.json` | Station positions and learned links | Météo-France, Molène dataset, January 2014 |
 | `coast.json` | Outline of Brittany | france-geojson, from IGN Admin Express (Licence Ouverte) |
 | `caffeine.json` | 3D conformer of caffeine | PubChem, compound 2519 |
 | `clip_layers.npz` | Layer-wise attention features projected to RGB and variance retained | OpenCLIP ViT-B/32, LAION-2B weights. [Cats and remote controllers](https://www.flickr.com/photo.gne?id=210383891) by DocChewbacca, COCO 39769, cropped and overlaid under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `simclr_views.npz` | Activation maps from four ResNet-18 stages and 128-dimensional projections for paired views | Course SimCLR checkpoint, STL-10 photos from `self-supervised.npz` (Coates, Ng and Lee). [Recompute](../simclr.py) with `--checkpoint` |
 | `simclr.npz` | Correct predictions on 8,000 test images at seven label budgets | [Linear evaluation](../simclr_probe.py) on STL-10 (Coates, Ng and Lee), course SimCLR checkpoint and torchvision ImageNet weights. Five subset seeds, one full split |
 | `prototypes.npz` | Projected digit embeddings, class means and nearest examples | [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) (Alpaydin and Kaynak), via scikit-learn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `self-supervised.npz` | Eight test photos, rotations, predictions and overall rotation accuracy | STL-10 (Coates, Ng and Lee), images from ImageNet. Two-epoch notebook rerun with batch size 48 |

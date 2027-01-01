@@ -126,32 +126,64 @@ class Iso:
 
 
 def zork_house():
-    """Scripted replay through the Jericho MCP step tool. The observations are abbreviated."""
-    t = Tile("zork-house", "Zork I, west of the house. Three MCP calls open the mailbox, "
-             "take a leaflet and close the mailbox.", seconds=10, start=5.1)
-    t.add(text(28, 54, "West of House", 27, cls="b"),
-          text(609, 53, "Zork I", 22, MUTED, **RIGHT), line("M28 75H302"))
+    """Two illustrated decisions per location. Commands are scripted, not an autonomous run."""
+    t = Tile("zork-house", "An agent selects actions outside the white house and later in the living room. "
+             "It takes a leaflet from the mailbox and puts a jewelled egg in the trophy case.",
+             seconds=14, start=2.1)
 
-    # Keep the entire sequence legible in a static SVG. Only the active turn changes colour.
-    opened, taken, closed = 1.15, 4.25, 7.55
-    rows = [("open mailbox", "A leaflet appears.", opened),
-            ("take leaflet", "Leaflet taken.", taken),
-            ("close mailbox", "Mailbox closed.", closed)]
-    t.add(line("M36 125V326", EDGE, 2))
-    for k, (command, result, at) in enumerate(rows):
-        y = 131 + 98 * k
-        active = t.show((at - 1, at + 2.1), d=.25)
-        response = t.show((at + .15, at + 2.1), d=.25)
-        label = f'step("{command}")'
-        t.add(circle(36, y - 7, 7, TILE, MUTED, 2),
-              text(59, y, label, 20, FG, cls="m"),
-              text(59, y + 34, result, 20, MUTED),
-              el("g", circle(36, y - 7, 8, AMBER), text(59, y, label, 20, AMBER, cls="m"),
-                 cls=active, opacity=int(k == 1)),
-              text(59, y + 34, result, 20, TEAL, cls=response, opacity=int(k == 1)))
+    # The agent stays in place while the scene and candidate actions change.
+    t.add(text(98, 54, "LLM agent", 26, cls="b"),
+          line("M58 25V16", TEAL, 3), circle(58, 15, 4, TEAL),
+          block(27, 35, 62, 16, BLUE, BLUE, 5),
+          block(32, 24, 52, 39, "#a9c7eb", "#bcd8f7", 12),
+          block(37, 30, 42, 26, TILE, TILE, 9))
+    eyes = t.move("transform:translateY(0px)", *[
+        (at + dt, f"transform:translateY({dy}px)")
+        for at, row in ((0, 0), (3.3, 1), (6.8, 2), (10.0, 1))
+        for dt, dy in ((.1, 0), (.44, 3), (.8, 3*(row-1)), (2.85, 3*(row-1)), (3.1, 0))])
+    t.add(el("g", *(el("rect", x=x, y=37, width=6, height=12, rx=3, fill="#7be2e4")
+                    for x in (48, 63)), cls=eyes))
+    t.add(text(29, 101, "Valid actions", 20, MUTED), line("M29 282H290"))
+
+    # Selected examples from the valid action list. Each action precedes its effect.
+    turns = [
+        (0, 3.45, ("open mailbox", "north", "west"), 0, "A leaflet appears."),
+        (3.45, 6.85, ("north", "take leaflet", "close mailbox"), 1, "Leaflet taken."),
+        (6.85, 10.05, ("take sword", "east", "open case"), 2, "Trophy case open."),
+        (10.05, 13.95, ("close case", "put egg in case", "take lantern"), 1, "Treasure stored.  +5"),
+    ]
+    for start, end, actions, selected, response in turns:
+        rows = []
+        for i, action in enumerate(actions):
+            y = 133 + 54*i
+            rows += [block(28, y-21, 262, 43), text(62, y+7, action, 21, MUTED, cls="m")]
+            if i == selected:
+                select = t.show((start + .55, end), d=.2)
+                rows.append(el("g", block(28, y-21, 262, 43, AMBER, "#2c241b"),
+                               el("path", d=f"M41 {y-7}l10 7-10 7z", fill=AMBER),
+                               text(62, y+7, action, 21, AMBER, cls="m"),
+                               arrow(297, y, 324, y, AMBER), cls=select, opacity=1))
+        rows += [text(29, 315, "Observation", 19, MUTED),
+                 text(29, 350, response, 22, TEAL,
+                      cls="b " + t.show((start + (2 if selected == 1 else 1.65), end), d=.2))]
+        t.add(el("g", *rows, cls=t.show((start, end), d=.14), opacity=int(start == 3.45)))
+
+    # Crossfade between two excerpts, omitting travel and the earlier pickup of the egg.
+    for draw, show in ((_mailbox, True), (_trophy_case, False)):
+        first = len(t.body)
+        draw(t)
+        a, b = ("opacity:1", "opacity:0") if show else ("opacity:0", "opacity:1")
+        fade = t.move(a, (6.62, a), (7.02, b), (13.65, b))
+        t.body[first:] = [el("g", *t.body[first:], cls=fade, opacity=int(show))]
+    t.save()
+
+
+def _mailbox(t):
+    t.add(text(474, 52, "West of House", 24, cls="b", **MID))
+    opened, taken, closed = 1.12, 4.45, 6.98
 
     # Original isometric illustration of the location.
-    s = Iso(474, 96, 27)
+    s = Iso(474, 110, 27)
     t.add(s.box(0, 6, 0, 6, -.45, 0, "#163540", "#10262e", "#0c1c23"))
     for a, b in ((.5, 3.2), (.7, 5.5), (2.5, 5.4), (3.5, 4.3), (5.5, 3.5), (4.2, 5.3), (3.0, 3.7), (5.5, 5.5), (.4, 1.6)):
         px, py = s(a, b)
@@ -205,17 +237,80 @@ def zork_house():
     # The paper moves from the open box into the inventory.
     t.add(block(341, 299, 264, 63), text(359, 338, "Inventory", 19, MUTED))
     empty = t.move("opacity:1", (taken, "opacity:1"), (taken + .2, "opacity:0"),
-                   (9.5, "opacity:0"), (9.9, "opacity:1"))
+                   (6.98, "opacity:0"), (7.3, "opacity:1"))
     t.add(text(537, 338, "empty", 19, MUTED, cls=empty, opacity=0, **MID))
     slip = el("rect", x=-13, y=-17, width=26, height=34, rx=2, fill="#fff3d6")
     slip += line("M-8 -9H8", "#bd8138", 3) + line("M-8 -2H8M-8 4H8M-8 10H3", "#c5ae86", 2)
     origin = f"opacity:0;transform:translate({num(hx)}px,{num(hy)}px) rotate(-30deg) scale(.5)"
     end = "transform:translate(482px,330px) rotate(-7deg) scale(1)"
     lift = t.move(origin, (taken, origin), (taken + .33, "opacity:1;transform:translate(360px,261px) rotate(-18deg) scale(.8)"),
-                  (taken + .75, "opacity:1;" + end), (9.5, "opacity:1;" + end), (9.9, "opacity:0;" + end))
+                  (taken + .75, "opacity:1;" + end), (6.98, "opacity:1;" + end), (7.3, "opacity:0;" + end))
     t.add(el("g", slip, cls=lift, transform="translate(482 330) rotate(-7)"),
-          text(512, 338, "leaflet", 20, FG, cls=t.show((taken + .45, 9.9), d=.3)))
-    t.save()
+          text(512, 338, "leaflet", 20, FG, cls=t.show((taken + .45, 7.3), d=.3)))
+
+
+def _trophy_case(t):
+    """Isometric cutaway. The case door turns about its left vertical edge."""
+    s = Iso(474, 150, 26)
+    t.add(text(474, 52, "Living Room", 24, cls="b", **MID),
+          s.box(0, 6, 0, 6, -.35, 0, "#aa7752", "#734931", "#503421"))
+    for j in range(1, 8):
+        t.add(line(path([s(0, j*.75), s(6, j*.75)]), "#8f603c", 1))
+    t.add(s.box(-.16, 0, 0, 6, 0, 3, "#a6bad1", "#526682", "#354762"),
+          s.box(0, 6, -.16, 0, 0, 3, "#bbcee5", "#526682", "#354762"))
+    # Framed picture on the left wall and a patterned rug on the floor.
+    for pad, color in [(0, "#e0b46a"), (.09, "#1c2a42"), (.16, "#87b7cd")]:
+        t.add(s.face([(0, b, z) for b, z in [(2.6+pad, 1+pad), (5.1-pad, 1+pad),
+                                            (5.1-pad, 2.55-pad), (2.6+pad, 2.55-pad)]], color))
+    t.add(s.face([(0, 2.76, 1.16), (0, 3.35, 2.13), (0, 4.94, 1.16)], "#315a69"),
+          s.face([(0, 3.55, 1.16), (0, 4.35, 1.92), (0, 4.94, 1.16)], "#214356"))
+    for inset, c in [(0, "#742e36"), (.11, "#e5aa66"), (.2, "#a64a43")]:
+        a, b = 1.05+inset, 2.55+inset
+        t.add(s.face([(a,b,0), (6.1-a,b,0), (6.1-a,8-b,0), (a,8-b,0)], c))
+    for j in (-1, 0, 1):
+        a = 3.05 + j*1.04
+        t.add(s.face([(a-.47,4,0), (a,3.21,0), (a+.47,4,0), (a,4.79,0)], "#efb874"))
+
+    # The wooden frame and recessed shelves.
+    wood, trim, dark = "#a86337", "#f0b970", "#62391f"
+    t.add(s.box(.9, 5.25, .16, 1.27, 0, 2.25, "#cb8d50", "#362638", dark))
+    for z in (.12, 1.47, 2.21):
+        # A shallow front lip keeps the darker interior visible between shelves.
+        t.add(s.box(.84, 5.31, .12 if z > 2 else 1.06, 1.36, z, z+.15, trim, wood, dark))
+    for a in (.9, 5.05):
+        t.add(s.box(a, a+.2, .16, 1.32, 0, 2.3, trim, wood, dark))
+    t.add(s.box(1.33, 1.89, .64, 1.2, 2.36, 2.87, "#fff3b1", "#ffd171", "#dd8d35"))
+    for z in (2.36, 2.87):
+        t.add(s.box(1.27, 1.95, .58, 1.26, z, z+.1, "#f7c979", "#995729", dark))
+
+    def door(angle):
+        # The horizontal axis rotates into the room while the hinge stays fixed.
+        a = angle*pi/180
+        return f"transform:matrix({.866*(cos(a)-sin(a)):.4f},{.5*(cos(a)+sin(a)):.4f},0,1,0,0)"
+
+    hinge = t.move(door(0), *((7.9 + .12*i, door(15*i)) for i in range(7)), (13.9, door(90)))
+    glass = el("rect", x=0, y=0, width=103, height=50, fill="#89c4eb", fill_opacity=.3,
+               stroke=trim, stroke_width=4)
+    glass += line("M51 0V50M10 26L25 7M16 28L27 14", "#f7dfb0", 2)
+    x, y = s(1.1, 1.39, 2.2)
+    t.add(el("g", el("g", glass, cls=hinge), transform=f"translate({x} {y})"))
+
+    # Move the jewel from the carried items to the lower shelf, then update the score.
+    t.add(block(341, 320, 264, 59), text(357, 357, "Score", 20, MUTED))
+    deposited = 12.02
+    t.add(text(450, 358, "15", 23, cls="b"),
+          el("g", arrow(484, 350, 523, 350, TEAL), text(544, 358, "20", 23, TEAL, cls="b"),
+             cls=t.show((deposited, 13.97), d=.23), opacity=0))
+    jewel = el("path", d="M0 -18C-10 -18-22 14 0 14C22 14 10 -18 0 -18Z",
+               fill="#ffc14a", stroke="#ffedac", stroke_width=1.5)
+    jewel += line("M-11 0H11M-9 8H9", "#bc6426", 2)
+    jewel += el("path", d="M0 -7L6 0L0 7L-6 0Z", fill="#3fdad4", stroke="#fff4b8")
+    x, y = s(3.1, 1.38, .84)
+    origin = "transform:translate(560px,350px)"
+    destination = f"transform:translate({x}px,{y}px)"
+    lift = t.move(origin, (11.15, origin), (11.6, "transform:translate(477px,259px)"),
+                  (deposited, destination), (13.96, destination))
+    t.add(el("g", jewel, cls=lift))
 
 
 def zork():

@@ -18,11 +18,11 @@ Imitation learning for simulated manipulation. Reimplements Diffusion Policy ([C
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/ur5-minimum-time.webp" alt="A UR5 arm moves between two poses while a chart shows joint torques reaching their limits" />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Robotics"><img align="left" width="340" src="assets/pinocchio.webp" alt="UR5 minimum-time control, TIAGo tool velocity in two reference frames, PPO with direct and filtered feedback, TIAGo reaching, LQR cart-pole control and cube contact dynamics." /></a>
 
-**Minimum-time control of a robot arm**<br /><sub>MVA practical, robotics</sub>
+**[Robotics with Pinocchio and MuJoCo](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Robotics)**<br /><sub>MVA robotics practicals</sub>
 
-Optimal control of a UR5 under limits on joint position, velocity, acceleration and torque, by direct transcription with CasADi and IPOPT. Figure: the 1.21 s motion, with torques limited to 20&nbsp;N·m.
+On TIAGo, [frame Jacobians](https://github.com/KHOUTAIBI/MVA-2026/blob/main/Robotics/02_tiago_inverse_kinematics.ipynb) express the same tool velocity in moving and fixed axes. A [PPO policy](https://github.com/KHOUTAIBI/MVA-2026/blob/main/Robotics/07_ppo_pendulum.ipynb) balances an inverted pendulum for 1,000 steps with direct feedback and 12 with filtering in a matched trial. The animation also shows [UR5 minimum-time control](assets/ur5-minimum-time.webp), inverse kinematics, LQR and frictional contact.
 
 <br clear="left" /><br />
 
@@ -68,27 +68,27 @@ Transfer from labelled MNIST to unlabelled USPS digits by subspace alignment ([F
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/clip-layers.webp" alt="A stack of 12 layers shows how patch features change for a photograph of two cats." />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/CLIP"><img align="left" width="340" src="assets/clip-layers.webp" alt="A stack of 12 layers shows how patch features change for a photograph of two cats." /></a>
 
-**Inside the CLIP vision transformer**<br /><sub>MVA practical, interpretability</sub>
+**[Inside the CLIP vision transformer](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/CLIP)**<br /><sub>MVA practical, interpretability</sub>
 
 How does [CLIP](https://arxiv.org/abs/2103.00020) represent the same image across layers? For each of the 12 attention blocks in OpenCLIP ViT-B/32, three principal components colour the 7×7 grid of patches. They capture 33% to 89% of the variance across patches in this image.
 
 <br clear="left" /><br />
 
-<a href="assets/src/simclr_probe.py"><img align="left" width="340" src="assets/simclr.webp" alt="STL-10 test accuracy at seven training set sizes for two frozen ResNet-18 encoders." /></a>
+<a href="https://github.com/KHOUTAIBI/Representation-Learning-Computer-Vision/tree/main/ContrastiveLearning"><img align="left" width="340" src="assets/simclr.webp" alt="Two augmented views of an STL-10 photo pass through the same ResNet-18 encoder and projection head. The cosine similarity of the two projections is 0.83 for the bird and 0.96 for the cat." /></a>
 
-**[Linear evaluation of contrastive features](assets/src/simclr_probe.py)**<br /><sub>MVA practical, representation learning</sub>
+**[SimCLR with Siamese networks](https://github.com/KHOUTAIBI/Representation-Learning-Computer-Vision/tree/main/ContrastiveLearning)**<br /><sub>MVA practical, representation learning</sub>
 
-Logistic regression on frozen ResNet-18 features, using 5 to 500 labelled STL-10 images per class. With all 5,000 training images, the course [SimCLR](https://arxiv.org/abs/2002.05709) checkpoint reaches 45.5% test accuracy, compared with 88.8% for supervised ImageNet weights. [Evaluation code](assets/src/simclr_probe.py)
+[SimCLR](https://arxiv.org/abs/2002.05709) learns to match two views of the same photo. Both branches share a ResNet-18 encoder and a projection head. On [eight STL-10 examples](assets/src/simclr.py), the course checkpoint gave a mean cosine similarity of 0.93 for views of the same photo and 0.42 for views of different photos.
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/prototypes.webp" alt="A rotating projection of digit embeddings connects a query to its predicted class and three nearby examples." />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/Prototypes"><img align="left" width="340" src="assets/prototypes.webp" alt="A rotating projection of digit embeddings connects a query to its predicted class and three nearby examples." /></a>
 
-**Classification by nearest prototype**<br /><sub>MVA practical, interpretability</sub>
+**[Classification by nearest prototype](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/Prototypes)**<br /><sub>MVA practical, interpretability</sub>
 
-A network maps handwritten digits to 32 dimensions. Each class is represented by the mean of its training embeddings. Assigning the [nearest prototype](https://arxiv.org/abs/1703.05175) classifies 435 of 450 test digits correctly (96.7%). The first three principal components retain 67% of the training variance.
+A network maps handwritten digits to 32 dimensions. Each class is represented by the mean of its training embeddings. Assigning the [nearest prototype](https://arxiv.org/abs/1703.05175) classifies 435 of 450 test digits correctly (96.7%). The first three principal components fitted on the training set retain 67% of the test variance.
 
 <br clear="left" /><br />
 
@@ -108,9 +108,9 @@ A fine-tuned vision transformer classifies nine tissue types with 93.93% accurac
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/audio-attribution.webp" alt="A spectrogram of a 220 Hz tone with interference, coloured by total Sobol indices for 4, 8 and 12 frequency bands." />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/Audio"><img align="left" width="340" src="assets/audio-attribution.webp" alt="A spectrogram of a 220 Hz tone with interference, coloured by total Sobol indices for 4, 8 and 12 frequency bands." /></a>
 
-**Frequency attribution for audio classifiers**<br /><sub>MVA practical, interpretability</sub>
+**[Frequency attribution for audio classifiers](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/Audio)**<br /><sub>MVA practical, interpretability</sub>
 
 A CNN distinguishes six tones in synthetic audio with noise and a second sinusoid, reaching 85% accuracy on 400 validation signals. [Sobol analysis](https://arxiv.org/abs/2111.04138) measures sensitivity to masking frequency bands. For the 220 Hz example, the band containing the tone ranks first at all three resolutions.
 
@@ -168,27 +168,27 @@ Control of language model output: decoding constrained by a regular expression t
 
 <br clear="left" /><br />
 
-<a href="assets/zork-house.svg"><img align="left" width="340" src="assets/zork-house.svg" alt="An illustrated Zork I replay outside the white house. Three actions open the mailbox, move a leaflet into the inventory and close the mailbox." /></a>
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent"><img align="left" width="340" src="assets/zork-house.svg" alt="A Zork I agent selects commands to retrieve a leaflet from the mailbox, then places a jewelled egg in the living room trophy case. The score rises from 15 to 20." /></a>
 
-**Language model agent for Zork I**<br /><sub>course assignment</sub>
+**[Language model agent for Zork I](https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent)**<br /><sub>course assignment</sub>
 
-The agent chooses among valid actions, records their outcomes by location and uses that history to avoid repeating failed moves. The [agent loop](assets/zork.svg) connects the model to Jericho through a Model Context Protocol (MCP) server. The figure replays three scripted calls to `step` outside the white house.
+The [agent](assets/zork.svg) chooses among valid actions and tracks their outcomes by location to avoid repeating failed moves. An MCP server connects it to Jericho. In [two scripted scenes](assets/zork-house.svg), it retrieves a leaflet from the mailbox and earns five points by placing a jewelled egg in the living room’s trophy case.
 
 <br clear="left" /><br />
 
 ### Geometry and shape
 
-<img align="left" width="340" src="assets/rna-segmentation.webp" alt="Two rotating RNA surfaces with the same colours: ground truth labels and labels predicted by PointNet" />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/RNA"><img align="left" width="340" src="assets/rna-segmentation.webp" alt="Two rotating RNA surfaces with the same colours: ground truth labels and labels predicted by PointNet" /></a>
 
-**Segmentation of RNA surfaces**<br /><sub>MVA practical, geometric deep learning</sub>
+**[Segmentation of RNA surfaces](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/RNA)**<br /><sub>MVA practical, geometric deep learning</sub>
 
 PointNet assigns a nucleotide index, out of 260, to every vertex of a molecular surface. Test accuracy is 67% over 13 unseen surfaces. Figure: the best of them, with 84% of vertices correct.
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/shape-geodesic.webp" alt="A fish outline deforms into a taller fish while the grid around it bends" />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/ShapeMatching"><img align="left" width="340" src="assets/shape-geodesic.webp" alt="A fish outline deforms into a taller fish while the grid around it bends" /></a>
 
-**Shape matching by geodesic shooting**<br /><sub>MVA practical, shape analysis</sub>
+**[Shape matching by geodesic shooting](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/ShapeMatching)**<br /><sub>MVA practical, shape analysis</sub>
 
 Diffeomorphic matching of two shapes from 24 landmarks. The initial momentum of a Hamiltonian system is optimized so that its flow carries one shape onto the other. Height and colour: local change of area.
 
@@ -196,17 +196,17 @@ Diffeomorphic matching of two shapes from 24 landmarks. The initial momentum of 
 
 ### Remote sensing and inverse problems
 
-<img align="left" width="340" src="assets/insar-canyon.webp" alt="Interference fringes over the Grand Canyon rise into a terrain model with the Colorado River" />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/SatelliteImaging/Interferometry"><img align="left" width="340" src="assets/insar-canyon.webp" alt="Interference fringes over the Grand Canyon rise into a terrain model with the Colorado River" /></a>
 
-**Radar interferometry over the Grand Canyon**<br /><sub>MVA practical, satellite imaging</sub>
+**[Radar interferometry over the Grand Canyon](https://github.com/KHOUTAIBI/MVA-2026/tree/main/SatelliteImaging/Interferometry)**<br /><sub>MVA practical, satellite imaging</sub>
 
 Registration, orbital fringe removal and multi-looking of two TerraSAR-X images. Figure: the phase difference, unwrapped into terrain height. One fringe is 136&nbsp;m. [Interactive 3D model](assets/insar-canyon.stl)
 
 <br clear="left" /><br />
 
-<img align="left" width="340" src="assets/stereo-city.webp" alt="A satellite image rises into a 3D model of a district with apartment blocks" />
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/SatelliteImaging/Stereo"><img align="left" width="340" src="assets/stereo-city.webp" alt="A satellite image rises into a 3D model of a district with apartment blocks" /></a>
 
-**Stereo reconstruction from satellite images**<br /><sub>MVA practical, satellite imaging</sub>
+**[Stereo reconstruction from satellite images](https://github.com/KHOUTAIBI/MVA-2026/tree/main/SatelliteImaging/Stereo)**<br /><sub>MVA practical, satellite imaging</sub>
 
 Semi-global matching with a census cost, sub-pixel refinement and a left-right check, applied to a WorldView-3 pair over Buenos Aires. Heights follow from the camera models. [Interactive 3D model](assets/stereo-city.stl)
 

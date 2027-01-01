@@ -39,7 +39,7 @@ def robot(cv, cam, k, tint):
     paint(cv, xy[T], np.asarray(tint, float) * shade[:, None], z[T].mean(1))
 
 
-def frame(n):
+def frame(n, title="minimum-time motion"):
     k = clock[n]
     cam = Camera(yaw=0.55 + 0.16 * np.sin(2 * np.pi * n / len(clock)), pitch=0.38, dist=8, zoom=1.58, center=(200, 206))
     cv = Canvas()
@@ -81,7 +81,7 @@ def frame(n):
     cv.text((X0, Y1 + 8), "0", 18, MUTED)
     cv.text((X1, Y1 + 8), f"{steps * dt:.2f} s", 18, MUTED, anchor="ra")
     cv.legend([(ORANGE, "at the limit")], size=20, x=X0, y=Y1 + 40)
-    cv.text((206, 374), "minimum-time motion", 21, FG, "Semibold", "mm")
+    cv.text((206, 374), title, 21, FG, "Semibold", "mm")
     return cv.finish()
 
 
