@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+<title>Zork I, west of the house. Three MCP calls open the mailbox, take a leaflet and close the mailbox.</title>
+<style>svg{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.b{font-weight:600}@media (prefers-reduced-motion:no-preference){.k0{animation:k0 10s ease-in-out -5.1s infinite}@keyframes k0{0%{opacity:0}1.5%{opacity:0}4%{opacity:1}30%{opacity:1}32.5%{opacity:0}100%{opacity:0}}.k1{animation:k1 10s ease-in-out -5.1s infinite}@keyframes k1{0%{opacity:0}13%{opacity:0}15.5%{opacity:1}30%{opacity:1}32.5%{opacity:0}100%{opacity:0}}.k2{animation:k2 10s ease-in-out -5.1s infinite}@keyframes k2{0%{opacity:0}32.5%{opacity:0}35%{opacity:1}61%{opacity:1}63.5%{opacity:0}100%{opacity:0}}.k3{animation:k3 10s ease-in-out -5.1s infinite}@keyframes k3{0%{opacity:0}44%{opacity:0}46.5%{opacity:1}61%{opacity:1}63.5%{opacity:0}100%{opacity:0}}.k4{animation:k4 10s ease-in-out -5.1s infinite}@keyframes k4{0%{opacity:0}65.5%{opacity:0}68%{opacity:1}94%{opacity:1}96.5%{opacity:0}100%{opacity:0}}.k5{animation:k5 10s ease-in-out -5.1s infinite}@keyframes k5{0%{opacity:0}77%{opacity:0}79.5%{opacity:1}94%{opacity:1}96.5%{opacity:0}100%{opacity:0}}.k6{animation:k6 10s ease-in-out -5.1s infinite}@keyframes k6{0%{transform:matrix(1.0000,0.0000,0.0000,1.0000,0.00,0.00)}11.5%{transform:matrix(1.0000,0.0000,0.0000,1.0000,0.00,0.00)}12.7%{transform:matrix(0.8455,0.1175,0.2676,0.7965,14.31,-10.88)}13.9%{transform:matrix(0.7061,0.2800,0.5090,0.5151,27.22,-25.93)}15.1%{transform:matrix(0.5955,0.4715,0.7006,0.1833,37.46,-43.67)}16.3%{transform:matrix(0.5245,0.6735,0.8236,-0.1665,44.04,-62.38)}17.5%{transform:matrix(0.5000,0.8661,0.8660,-0.5000,46.31,-80.21)}75.5%{transform:matrix(0.5000,0.8661,0.8660,-0.5000,46.31,-80.21)}76.7%{transform:matrix(0.5245,0.6735,0.8236,-0.1665,44.04,-62.38)}77.9%{transform:matrix(0.5955,0.4715,0.7006,0.1833,37.46,-43.67)}79.1%{transform:matrix(0.7061,0.2800,0.5090,0.5151,27.22,-25.93)}80.3%{transform:matrix(0.8455,0.1175,0.2676,0.7965,14.31,-10.88)}81.5%{transform:matrix(1.0000,0.0000,0.0000,1.0000,0.00,0.00)}100%{transform:matrix(1.0000,0.0000,0.0000,1.0000,0.00,0.00)}}.k7{animation:k7 10s ease-in-out -5.1s infinite}@keyframes k7{0%{opacity:0}15.5%{opacity:0}17%{opacity:1}42.5%{opacity:1}44%{opacity:0}100%{opacity:0}}.k8{animation:k8 10s ease-in-out -5.1s infinite}@keyframes k8{0%{opacity:1}42.5%{opacity:1}44.5%{opacity:0}95%{opacity:0}99%{opacity:1}100%{opacity:1}}.k9{animation:k9 10s ease-in-out -5.1s infinite}@keyframes k9{0%{opacity:0;transform:translate(376.96px,164.18px) rotate(-30deg) scale(.5)}42.5%{opacity:0;transform:translate(376.96px,164.18px) rotate(-30deg) scale(.5)}45.8%{opacity:1;transform:translate(360px,261px) rotate(-18deg) scale(.8)}50%{opacity:1;transform:translate(482px,330px) rotate(-7deg) scale(1)}95%{opacity:1;transform:translate(482px,330px) rotate(-7deg) scale(1)}99%{opacity:0;transform:translate(482px,330px) rotate(-7deg) scale(1)}100%{opacity:0;transform:translate(376.96px,164.18px) rotate(-30deg) scale(.5)}}.k10{animation:k10 10s ease-in-out -5.1s infinite}@keyframes k10{0%{opacity:0}47%{opacity:0}50%{opacity:1}96%{opacity:1}99%{opacity:0}100%{opacity:0}}}</style>
+<rect width="640" height="400" rx="16" fill="#0c111b"/>
+<text x="28" y="54" font-size="27" fill="#ecf1f8" class="b">West of House</text>
+<text x="609" y="53" font-size="22" fill="#98a3b3" text-anchor="end">Zork I</text>
+<path d="M28 75H302" fill="none" stroke="#2c374a" stroke-width="1.5"/>
+<path d="M36 125V326" fill="none" stroke="#53617a" stroke-width="2"/>
+<circle cx="36" cy="124" r="7" fill="#0c111b" stroke="#98a3b3" stroke-width="2"/>
+<text x="59" y="131" font-size="20" fill="#ecf1f8" class="m">step("open mailbox")</text>
+<text x="59" y="165" font-size="20" fill="#98a3b3">A leaflet appears.</text>
+<g class="k0" opacity="0"><circle cx="36" cy="124" r="8" fill="#f2b24a"/><text x="59" y="131" font-size="20" fill="#f2b24a" class="m">step("open mailbox")</text></g>
+<text x="59" y="165" font-size="20" fill="#2bb6c4" class="k1" opacity="0">A leaflet appears.</text>
+<circle cx="36" cy="222" r="7" fill="#0c111b" stroke="#98a3b3" stroke-width="2"/>
+<text x="59" y="229" font-size="20" fill="#ecf1f8" class="m">step("take leaflet")</text>
+<text x="59" y="263" font-size="20" fill="#98a3b3">Leaflet taken.</text>
+<g class="k2" opacity="1"><circle cx="36" cy="222" r="8" fill="#f2b24a"/><text x="59" y="229" font-size="20" fill="#f2b24a" class="m">step("take leaflet")</text></g>
+<text x="59" y="263" font-size="20" fill="#2bb6c4" class="k3" opacity="1">Leaflet taken.</text>
+<circle cx="36" cy="320" r="7" fill="#0c111b" stroke="#98a3b3" stroke-width="2"/>
+<text x="59" y="327" font-size="20" fill="#ecf1f8" class="m">step("close mailbox")</text>
+<text x="59" y="361" font-size="20" fill="#98a3b3">Mailbox closed.</text>
+<g class="k4" opacity="0"><circle cx="36" cy="320" r="8" fill="#f2b24a"/><text x="59" y="327" font-size="20" fill="#f2b24a" class="m">step("close mailbox")</text></g>
+<text x="59" y="361" font-size="20" fill="#2bb6c4" class="k5" opacity="0">Mailbox closed.</text>
+<path d="M333.71 177L474 258L474 270.15L333.71 189.15z" fill="#10262e"/><path d="M614.29 177L474 258L474 270.15L614.29 189.15z" fill="#0c1c23"/><path d="M474 96L614.29 177L474 258L333.71 177z" fill="#163540"/>
+<path d="M407.87 141.95l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M358.77 175.7l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M403.19 198.65l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M452.29 197.3l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M517.76 213.5l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M445.28 220.25l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M454.63 182.45l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M471 240.5l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M442.94 119l3 4l3-5" fill="none" stroke="#2c6a72" stroke-width="1.5"/>
+<path d="M538.3 75.07L548.82 81.15L548.82 123L538.3 116.92z" fill="#c9633a"/><path d="M557.01 76.42L548.82 81.15L548.82 123L557.01 118.27z" fill="#8f4427"/><path d="M546.48 70.35L557.01 76.42L548.82 81.15L538.3 75.07z" fill="#e0825a"/>
+<path d="M441.27 104.1L530.12 155.4L530.12 206.7L441.27 155.4z" fill="#eef3fa"/><path d="M581.56 125.7L530.12 155.4L530.12 206.7L581.56 177z" fill="#b4c0d2"/><path d="M492.71 74.4L581.56 125.7L530.12 155.4L441.27 104.1z" fill="#eef3fa"/>
+<path d="M581.56 125.7L530.12 155.4L555.84 110.85z" fill="#b4c0d2"/>
+<path d="M429.57 108.96L530.12 167.01L561.68 110.98L461.14 52.93z" fill="#4d5f7e"/>
+<path d="M530.12 167.01L561.68 110.98L561.68 115.84L534.09 164.72z" fill="#364560"/>
+<path d="M449.45 125.56L464.65 134.34L464.65 152.16L449.45 143.38z" fill="#37507a"/>
+<path d="M506.73 158.64L521.93 167.41L521.93 185.23L506.73 176.46z" fill="#37507a"/>
+<path d="M475.17 136.63L496.21 148.78L496.21 187.12L475.17 174.97z" fill="#2d3b54"/>
+<path d="M471.19 161.88L500.19 178.62L500.19 184.02L471.19 167.28z" fill="#c98f43"/>
+<path d="M471.19 151.08L500.19 167.82L500.19 173.22L471.19 156.48z" fill="#c98f43"/>
+<path d="M471.19 140.28L500.19 157.02L500.19 162.42L471.19 145.68z" fill="#c98f43"/>
+<path d="M564.02 152.56L547.65 162.01L547.65 179.83L564.02 170.38z" fill="#2c4064"/>
+<path d="M391.23 152.43L397.31 155.94L397.31 182.94L391.23 179.43z" fill="#74839b"/><path d="M403.39 152.43L397.31 155.94L397.31 182.94L403.39 179.43z" fill="#4f5d75"/><path d="M397.31 148.92L403.39 152.43L397.31 155.94L391.23 152.43z" fill="#8796ad"/>
+<path d="M402.68 133.12L402.68 116.38L362.94 139.33L362.94 156.07z" fill="#7db4f3" stroke="#7db4f3" stroke-width="0.5"/>
+<path d="M402.68 116.38L403.75 110.8L364 133.75L362.94 139.33z" fill="#7db4f3" stroke="#7db4f3" stroke-width="0.5"/>
+<path d="M403.75 110.8L406.79 107.3L367.04 130.25L364 133.75z" fill="#71a7ee" stroke="#71a7ee" stroke-width="0.5"/>
+<path d="M406.79 107.3L411.35 106.42L371.6 129.37L367.04 130.25z" fill="#639be2" stroke="#639be2" stroke-width="0.5"/>
+<path d="M411.35 106.42L416.71 108.28L376.96 131.23L371.6 129.37z" fill="#568ed6" stroke="#568ed6" stroke-width="0.5"/>
+<path d="M416.71 108.28L422.08 112.62L382.33 135.57L376.96 131.23z" fill="#4981ca" stroke="#4981ca" stroke-width="0.5"/>
+<path d="M422.08 112.62L426.63 118.76L386.88 141.71L382.33 135.57z" fill="#3c74be" stroke="#3c74be" stroke-width="0.5"/>
+<path d="M426.63 118.76L429.68 125.77L389.93 148.72L386.88 141.71z" fill="#3167b0" stroke="#3167b0" stroke-width="0.5"/>
+<path d="M429.68 125.77L430.74 132.58L390.99 155.53L389.93 148.72z" fill="#255ca4" stroke="#255ca4" stroke-width="0.5"/>
+<path d="M430.74 132.58L430.74 149.32L390.99 172.27L390.99 155.53z" fill="#1f559c" stroke="#1f559c" stroke-width="0.5"/>
+<path d="M362.94 156.07L362.94 139.33L364 133.75L367.04 130.25L371.6 129.37L376.96 131.23L382.33 135.57L386.88 141.71L389.93 148.72L390.99 155.53L390.99 172.27z" fill="#0a1422"/>
+<path d="M418.58 114.5L420.22 115.44L420.22 143.79L418.58 142.84z" fill="#e86934"/><path d="M423.03 113.82L420.22 115.44L420.22 143.79L423.03 142.17z" fill="#e86934"/><path d="M421.39 112.88L423.03 113.82L420.22 115.44L418.58 114.5z" fill="#ffb18d"/>
+<path d="M408.53 118.41L410.17 119.35L410.17 129.34L408.53 128.4z" fill="#e86934"/><path d="M423.03 111.93L410.17 119.35L410.17 129.34L423.03 121.92z" fill="#cf5526"/><path d="M421.39 110.98L423.03 111.93L410.17 119.35L408.53 118.41z" fill="#ffb18d"/>
+<g class="k6" transform="matrix(0.5000,0.8661,0.8660,-0.5000,46.31,-80.21)"><path d="M362.94 156.07L362.94 139.33L364 133.75L367.04 130.25L371.6 129.37L376.96 131.23L382.33 135.57L386.88 141.71L389.93 148.72L390.99 155.53L390.99 172.27z" fill="#5b9fee" stroke="#a9cdf8" stroke-width="1"/></g>
+<g class="k7" opacity="0"><path d="M380.94 151.62L396.37 160.53L371.82 174.7L356.39 165.8z" fill="#fff3d6"/></g>
+<rect x="341" y="299" width="264" height="63" rx="8" fill="#121a28" stroke="#2c374a" stroke-width="1.5"/>
+<text x="359" y="338" font-size="19" fill="#98a3b3">Inventory</text>
+<text x="537" y="338" font-size="19" fill="#98a3b3" class="k8" opacity="0" text-anchor="middle">empty</text>
+<g class="k9" transform="translate(482 330) rotate(-7)"><rect x="-13" y="-17" width="26" height="34" rx="2" fill="#fff3d6"/><path d="M-8 -9H8" fill="none" stroke="#bd8138" stroke-width="3"/><path d="M-8 -2H8M-8 4H8M-8 10H3" fill="none" stroke="#c5ae86" stroke-width="2"/></g>
+<text x="512" y="338" font-size="20" fill="#ecf1f8" class="k10">leaflet</text>
+</svg>

@@ -4,7 +4,7 @@ Standard library only. Each tile is a 640x400 SVG whose markup is a complete sta
 algorithm it is added in CSS, for readers who have not asked for reduced motion. Amber marks what is active.
 """
 from html import escape
-from math import hypot, log2
+from math import cos, hypot, log2, pi, sin
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent
@@ -106,16 +106,128 @@ class Tile:
 
 # ---------------------------------------------------------------- Zork agent
 
+class Iso:
+    """Isometric view: a runs to the lower right, b to the lower left, z straight up."""
+
+    def __init__(self, x, y, unit):
+        self.x, self.y, self.u = x, y, unit
+
+    def __call__(self, a, b, z=0.0):
+        return self.x + (a - b) * self.u * 0.866, self.y + ((a + b) * 0.5 - z) * self.u
+
+    def face(self, points, fill, **attrs):
+        return el("path", d=path([self(*p) for p in points]) + "z", fill=fill, **attrs)
+
+    def box(self, a0, a1, b0, b1, z0, z1, top, left, right):
+        """The three faces of a block that can be seen from here."""
+        return (self.face([(a0, b1, z1), (a1, b1, z1), (a1, b1, z0), (a0, b1, z0)], left)
+                + self.face([(a1, b0, z1), (a1, b1, z1), (a1, b1, z0), (a1, b0, z0)], right)
+                + self.face([(a0, b0, z1), (a1, b0, z1), (a1, b1, z1), (a0, b1, z1)], top))
+
+
+def zork_house():
+    """Scripted replay through the Jericho MCP step tool. The observations are abbreviated."""
+    t = Tile("zork-house", "Zork I, west of the house. Three MCP calls open the mailbox, "
+             "take a leaflet and close the mailbox.", seconds=10, start=5.1)
+    t.add(text(28, 54, "West of House", 27, cls="b"),
+          text(609, 53, "Zork I", 22, MUTED, **RIGHT), line("M28 75H302"))
+
+    # Keep the entire sequence legible in a static SVG. Only the active turn changes colour.
+    opened, taken, closed = 1.15, 4.25, 7.55
+    rows = [("open mailbox", "A leaflet appears.", opened),
+            ("take leaflet", "Leaflet taken.", taken),
+            ("close mailbox", "Mailbox closed.", closed)]
+    t.add(line("M36 125V326", EDGE, 2))
+    for k, (command, result, at) in enumerate(rows):
+        y = 131 + 98 * k
+        active = t.show((at - 1, at + 2.1), d=.25)
+        response = t.show((at + .15, at + 2.1), d=.25)
+        label = f'step("{command}")'
+        t.add(circle(36, y - 7, 7, TILE, MUTED, 2),
+              text(59, y, label, 20, FG, cls="m"),
+              text(59, y + 34, result, 20, MUTED),
+              el("g", circle(36, y - 7, 8, AMBER), text(59, y, label, 20, AMBER, cls="m"),
+                 cls=active, opacity=int(k == 1)),
+              text(59, y + 34, result, 20, TEAL, cls=response, opacity=int(k == 1)))
+
+    # Original isometric illustration of the location.
+    s = Iso(474, 96, 27)
+    t.add(s.box(0, 6, 0, 6, -.45, 0, "#163540", "#10262e", "#0c1c23"))
+    for a, b in ((.5, 3.2), (.7, 5.5), (2.5, 5.4), (3.5, 4.3), (5.5, 3.5), (4.2, 5.3), (3.0, 3.7), (5.5, 5.5), (.4, 1.6)):
+        px, py = s(a, b)
+        t.add(el("path", d=f"M{num(px - 3)} {num(py - 4)}l3 4l3-5", fill="none", stroke="#2c6a72", stroke_width=1.5))
+    wall, side, roof = "#eef3fa", "#b4c0d2", "#4d5f7e"
+    t.add(s.box(4.35, 4.8, 1.25, 1.6, 2.2, 3.75, "#e0825a", "#c9633a", "#8f4427"),  # chimney
+          s.box(1.5, 5.3, .7, 2.9, 0, 1.9, wall, wall, side),
+          s.face([(5.3, .7, 1.9), (5.3, 2.9, 1.9), (5.3, 1.8, 3.0)], side),
+          s.face([(1.25, 3.15, 1.72), (5.55, 3.15, 1.72), (5.55, 1.8, 3.12), (1.25, 1.8, 3.12)], roof),
+          s.face([(5.55, 3.15, 1.72), (5.55, 1.8, 3.12), (5.55, 1.8, 2.94), (5.55, 2.98, 1.72)], "#364560"))
+
+    def front(a0, a1, z0, z1, c, b=2.9):
+        return s.face([(a0, b, z1), (a1, b, z1), (a1, b, z0), (a0, b, z0)], c)
+
+    t.add(front(1.85, 2.5, .62, 1.28, "#37507a"), front(4.3, 4.95, .62, 1.28, "#37507a"), front(2.95, 3.85, 0, 1.42, "#2d3b54"),
+          *(front(2.78, 4.02, z, z + .2, "#c98f43") for z in (.2, .6, 1.0)),
+          s.face([(5.3, 1.45, 1.28), (5.3, 2.15, 1.28), (5.3, 2.15, .62), (5.3, 1.45, .62)], "#2c4064"))
+
+    # Extrude the mailbox arch along b. The door pivots around its bottom edge.
+    a0, a1, b0, b1, z0, zc, rad = .85, 2.05, 3.9, 5.6, 1.0, 1.62, .6
+    arch = [(a0, z0)] + [((a0 + a1) / 2 - rad * cos(pi * i / 8), zc + rad * sin(pi * i / 8)) for i in range(9)] + [(a1, z0)]
+    t.add(s.box(1.32, 1.58, 4.6, 4.86, 0, z0, "#8796ad", "#74839b", "#4f5d75"))
+    shades = ["#7db4f3", "#7db4f3", "#71a7ee", "#639be2", "#568ed6",
+              "#4981ca", "#3c74be", "#3167b0", "#255ca4", "#1f559c"]
+    for blue, p, q in zip(shades, arch, arch[1:]):
+        t.add(s.face([(p[0], b0, p[1]), (q[0], b0, q[1]), (q[0], b1, q[1]), (p[0], b1, p[1])],
+                     blue, stroke=blue, stroke_width=.5))
+    t.add(s.face([(a, b1, z) for a, z in arch], "#0a1422"))
+    t.add(s.box(a1, a1 + .07, 4.3, 4.42, 1.5, 2.55, "#ffb18d", "#e86934", "#e86934"),
+          s.box(a1, a1 + .07, 4.3, 4.85, 2.25, 2.62, "#ffb18d", "#e86934", "#cf5526"))
+    paper = s.face([(1.12, 5.1, z0 + .05), (1.78, 5.1, z0 + .05), (1.78, 6.15, z0 + .05), (1.12, 6.15, z0 + .05)], "#fff3d6")
+    hx, hy = s((a0 + a1) / 2, b1, z0)
+
+    def swing(deg):
+        """Affine map that turns the door about its hinge, as seen in this projection."""
+        phi = deg * pi / 180
+        # Fix the projected horizontal axis (.866, .5) while rotating the vertical.
+        c, d = .866 * sin(phi), cos(phi) - .5 * sin(phi)
+        a, b = 1 - c * .5 / .866, (1 - d) * .5 / .866
+        dx, dy = hx - a * hx - c * hy, hy - b * hx - d * hy
+        return f"matrix({a:.4f},{b:.4f},{c:.4f},{d:.4f},{dx:.2f},{dy:.2f})"
+
+    # Sample the projected hinge at regular angular intervals.
+    rotations = [(at + .12 * i, f"transform:{swing(abs(start - 18 * i))}")
+                 for at, start in ((opened, 0), (closed, 90)) for i in range(6)]
+    door = t.move(f"transform:{swing(0)}", *rotations)
+    t.add(el("g", s.face([(a, b1, z) for a, z in arch], "#5b9fee", stroke="#a9cdf8", stroke_width=1),
+             cls=door, transform=swing(90)),
+          el("g", paper, cls=t.show((opened + .4, taken + .15), d=.15), opacity=0))
+
+    # The paper moves from the open box into the inventory.
+    t.add(block(341, 299, 264, 63), text(359, 338, "Inventory", 19, MUTED))
+    empty = t.move("opacity:1", (taken, "opacity:1"), (taken + .2, "opacity:0"),
+                   (9.5, "opacity:0"), (9.9, "opacity:1"))
+    t.add(text(537, 338, "empty", 19, MUTED, cls=empty, opacity=0, **MID))
+    slip = el("rect", x=-13, y=-17, width=26, height=34, rx=2, fill="#fff3d6")
+    slip += line("M-8 -9H8", "#bd8138", 3) + line("M-8 -2H8M-8 4H8M-8 10H3", "#c5ae86", 2)
+    origin = f"opacity:0;transform:translate({num(hx)}px,{num(hy)}px) rotate(-30deg) scale(.5)"
+    end = "transform:translate(482px,330px) rotate(-7deg) scale(1)"
+    lift = t.move(origin, (taken, origin), (taken + .33, "opacity:1;transform:translate(360px,261px) rotate(-18deg) scale(.8)"),
+                  (taken + .75, "opacity:1;" + end), (9.5, "opacity:1;" + end), (9.9, "opacity:0;" + end))
+    t.add(el("g", slip, cls=lift, transform="translate(482 330) rotate(-7)"),
+          text(512, 338, "leaflet", 20, FG, cls=t.show((taken + .45, 9.9), d=.3)))
+    t.save()
+
+
 def zork():
-    """Two turns of a ReAct loop. The game sits behind an MCP server, as in the Agentic Zork project."""
-    t = Tile("zork", "A ReAct agent playing Zork I: each observation leads to a reasoning step and a tool call, "
+    """Illustrative agent loop. The labels describe the chosen actions."""
+    t = Tile("zork", "A language model playing Zork I: each observation leads to an action choice and a tool call, "
                      "which the environment answers", start=10)
-    # when each stage begins: observation, reasoning step, tool call, environment, and again
+    # when each stage begins: observation, action choice, tool call, environment, and again
     clock = [.2, 1.8, 3.3, 4.8, 6.1, 7.7, 9.2, 10.7, 11.8, 13.8]
     observations = [["West of House. There is", "a small mailbox here."],
-                    ["Opening the small mailbox", "reveals a leaflet."], ["WELCOME TO ZORK!"]]
-    thoughts = [["Look inside", "the mailbox."], ["Read the", "leaflet."]]
-    commands = ["open mailbox", "read leaflet"]
+                    ["Opening the small mailbox", "reveals a leaflet."], ["Leaflet taken."]]
+    choices = [["Open the", "mailbox."], ["Take the", "leaflet."]]
+    commands = ["open mailbox", "take leaflet"]
     static = lambda k: None if k == 1 else 0  # opacity without motion: the second turn is shown
 
     for x, name in ((22, "LLM agent"), (468, "Environment")):
@@ -127,8 +239,8 @@ def zork():
     for stage, draw in enumerate(stages):  # in grey, and again in amber for the time it is active
         active = t.show(*((clock[k], clock[k + 1] + .2) for k in range(stage, 9, 4)))
         t.add(draw(EDGE), el("g", draw(AMBER), cls=active, opacity=0))
-    t.add(text(97, 102, "reasoning step", 17, MUTED, **MID), text(97, 284.5, "context", 19, **MID),
-          text(543, 138, "MCP server", 19, **MID), text(543, 164, "play_action", 16.5, MUTED, cls="m", **MID),
+    t.add(text(97, 102, "action choice", 17, MUTED, **MID), text(97, 284.5, "context", 19, **MID),
+          text(543, 138, "MCP server", 19, **MID), text(543, 164, "step", 16.5, MUTED, cls="m", **MID),
           text(543, 284.5, "Zork I", 19, **MID),
           text(320, 98, "tool call", 18, MUTED, **MID), text(320, 266, "observation", 18, MUTED, **MID))
 
@@ -136,13 +248,13 @@ def zork():
         during = t.show((clock[4 * k], clock[4 * k + 4] if k < 2 else None))
         words = (text(320, 304 + 25 * i, s, 19, **MID) for i, s in enumerate(observation))
         t.add(el("g", *words, cls=during, opacity=static(k)),
-              text(320, 198, f"step {k + 1}", 18, MUTED, cls=during, opacity=static(k), **MID))
-    for k, (thought, command) in enumerate(zip(thoughts, commands)):
-        thinking, calling = (t.show((clock[4 * k + i], clock[4 * k + 4])) for i in (1, 2))
-        words = (text(97, 145 + 27 * i, s, 20, **MID) for i, s in enumerate(thought))
-        t.add(el("g", *words, cls=thinking, opacity=static(k)),
-              text(320, 128, f'play_action("{command}")', 16.5, cls="m " + calling, opacity=static(k), **MID))
-    t.add(text(22, 381.5, "ReAct loop, game exposed through MCP tools", 19, MUTED))
+              text(320, 198, f"turn {k + 1}" if k < 2 else "", 18, MUTED, cls=during, opacity=static(k), **MID))
+    for k, (choice, command) in enumerate(zip(choices, commands)):
+        choosing, calling = (t.show((clock[4 * k + i], clock[4 * k + 4])) for i in (1, 2))
+        words = (text(97, 145 + 27 * i, s, 20, **MID) for i, s in enumerate(choice))
+        t.add(el("g", *words, cls=choosing, opacity=static(k)),
+              text(320, 128, f'step("{command}")', 16.5, cls="m " + calling, opacity=static(k), **MID))
+    t.add(text(22, 381.5, "Action selection and feedback through MCP", 19, MUTED))
     t.save()
 
 
@@ -319,5 +431,5 @@ def kv_cache():
 
 
 if __name__ == "__main__":
-    for figure in (zork, decoding, flash_attention, kv_cache):
+    for figure in (zork_house, zork, decoding, flash_attention, kv_cache):
         figure()
