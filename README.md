@@ -10,14 +10,6 @@ I hold an engineering degree from **Télécom Paris** and the **MVA** master's i
 
 ## Selected projects
 
-<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent"><img align="left" width="340" src="assets/zork-house.svg" alt="A Zork I agent selects commands to retrieve a leaflet from the mailbox, then places a jewelled egg in the living room trophy case. The score rises from 15 to 20." /></a>
-
-**[Language model agent for Zork I](https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent)**
-
-The [agent](assets/zork.svg) chooses among valid actions and tracks their outcomes by location to avoid repeating failed moves. An MCP server connects it to Jericho. In [two scripted scenes](assets/zork-house.svg), it retrieves a leaflet from the mailbox and earns five points by placing a jewelled egg in the living room’s trophy case.
-
-<br clear="left" /><br />
-
 ### Robotics and control
 
 <a href="https://github.com/KHOUTAIBI/DiffusionPolicy"><img align="left" width="340" src="assets/policy.webp" alt="Two robot policy rollouts side by side: a simulated Franka arm opens a microwave and moves a kettle, and an agent pushes a T-shaped block onto its target" /></a>
@@ -41,6 +33,58 @@ On TIAGo, [frame Jacobians](https://github.com/KHOUTAIBI/MVA-2026/blob/main/Robo
 **[Deep reinforcement learning for games](https://github.com/KHOUTAIBI/AI-games)**<br /><sub>with Clement Gili, Axel Daboust and Henri Besancenot on the DQN project at Télécom Paris</sub>
 
 Deep Q-networks ([Mnih et al., 2013](https://arxiv.org/abs/1312.5602)) on video games, then Double DQN, SAC and PPO on MinAtar. On Asterix, [PPO](https://arxiv.org/abs/1707.06347) averages 23.3 per episode, against 0.4 for a random policy.
+
+<br clear="left" /><br />
+
+### Language models
+
+<a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent"><img align="left" width="340" src="assets/zork-house.svg" alt="A Zork I agent selects commands to retrieve a leaflet from the mailbox, then places a jewelled egg in the living room trophy case. The score rises from 15 to 20." /></a>
+
+**[Language model agent for Zork I](https://github.com/KHOUTAIBI/MVA-2026/tree/main/TextAdventureAgent)**
+
+The [agent](assets/zork.svg) chooses among valid actions and tracks their outcomes by location to avoid repeating failed moves. An MCP server connects it to Jericho. In [two scripted scenes](assets/zork-house.svg), it retrieves a leaflet from the mailbox and earns five points by placing a jewelled egg in the living room’s trophy case.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache"><img align="left" width="340" src="assets/kv-cache.svg" alt="As each token arrives, the uncached model recomputes all keys and values. The cached model appends only the new pair." /></a>
+
+**[KV caching for autoregressive decoding](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache)**<br /><sub>built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
+
+Each attention layer reuses the keys and values of earlier tokens, so only the newest token needs a forward pass. At 1,536 tokens of context, the [GPT-2 benchmark](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/benchmark_kv.txt#L17-L25) recorded about 12&nbsp;ms per decoding step with the cache and 144&nbsp;ms without.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora"><img align="left" width="340" src="assets/lora.svg" alt="Two thin matrices form the low-rank update ΔW = ABᵀ, which is added to the frozen weights W." /></a>
+
+**[LoRA for sequence sorting](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora)**<br /><sub>built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
+
+GPT-nano sorted 99.4% of six-digit sequences correctly but failed on ten digits. With the base weights frozen, training rank-8 [LoRA](https://arxiv.org/abs/2106.09685) adapters on ten-digit sequences raised [exact-match accuracy](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/demo_sort_lora.txt#L17-L54) from 0% to 94.7% (4,735 of 5,000 test examples).
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/gpu_llm_flash-attention"><img align="left" width="340" src="assets/flash-attention.svg" alt="Isometric view of a tiled attention matrix, computed one tile at a time with an outer loop over queries and an inner loop over keys" /></a>
+
+**[FlashAttention-2 in Triton](https://github.com/KHOUTAIBI/gpu_llm_flash-attention)**<br /><sub>fork of the repository by [Marc Lelarge](https://github.com/mlelarge)</sub>
+
+Exact attention with memory linear in sequence length, as Triton GPU kernels for the forward and backward passes ([Dao, 2023](https://arxiv.org/abs/2307.08691)). At 16,384 tokens, the forward pass takes 78&nbsp;ms against 133&nbsp;ms for the attention built into PyTorch.
+
+<br clear="left" /><br />
+
+<a href="https://github.com/KHOUTAIBI/controlled-LLM-generation"><img align="left" width="340" src="assets/decoding.svg" alt="Constrained decoding of a JSON object: at each of five steps a finite state machine masks the tokens that would break the pattern" /></a>
+
+**[Constrained decoding](https://github.com/KHOUTAIBI/controlled-LLM-generation)**
+
+Control of language model output: decoding constrained by a regular expression through a token-level automaton ([Willard and Louf, 2023](https://arxiv.org/abs/2307.09702)), selection among sampled programs, and repair of Rust code from verifier errors.
+
+<br clear="left" /><br />
+
+### Generative models
+
+<a href="https://github.com/KHOUTAIBI/GenerativeImageModeling"><img align="left" width="340" src="assets/guided-diffusion.webp" alt="Portraits degraded by a square mask, a brush mask, motion blur and a chain of quantisation, masking and downsampling, each restored by a diffusion model and shown next to the ground truth" /></a>
+
+**[Guided diffusion for inverse problems](https://github.com/KHOUTAIBI/GenerativeImageModeling)**<br /><sub>with [Iliass Lasri](https://github.com/iliasslasri)</sub>
+
+A pretrained diffusion model restores degraded photos without retraining. At each sampling step, PiGDM ([Song et al., 2023](https://openreview.net/forum?id=9_gsMA8MRKQ)) pulls the image towards the measurement *y* = *H*(*x*) + noise. Figure: four operators *H*, namely two masks, motion blur, and a chain of wavelet quantisation, masking and 4x downsampling. DPS ([Chung et al., 2022](https://arxiv.org/abs/2209.14687)) is also implemented.
 
 <br clear="left" /><br />
 
@@ -123,58 +167,6 @@ A fine-tuned vision transformer classifies nine tissue types with 93.93% accurac
 **[Frequency attribution for audio classifiers](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Interpretability/Audio)**
 
 A CNN distinguishes six tones in synthetic audio with noise and a second sinusoid, reaching 85% accuracy on 400 validation signals. [Sobol analysis](https://arxiv.org/abs/2111.04138) measures sensitivity to masking frequency bands. For the 220 Hz example, the band containing the tone ranks first at all three resolutions.
-
-<br clear="left" /><br />
-
-### Generative models
-
-<a href="https://github.com/KHOUTAIBI/GenerativeImageModeling"><img align="left" width="340" src="assets/guided-diffusion.webp" alt="Portraits degraded by a square mask, a brush mask, motion blur and a chain of quantisation, masking and downsampling, each restored by a diffusion model and shown next to the ground truth" /></a>
-
-**[Guided diffusion for inverse problems](https://github.com/KHOUTAIBI/GenerativeImageModeling)**<br /><sub>with [Iliass Lasri](https://github.com/iliasslasri)</sub>
-
-A pretrained diffusion model restores degraded photos without retraining. At each sampling step, PiGDM ([Song et al., 2023](https://openreview.net/forum?id=9_gsMA8MRKQ)) pulls the image towards the measurement *y* = *H*(*x*) + noise. Figure: four operators *H*, namely two masks, motion blur, and a chain of wavelet quantisation, masking and 4x downsampling. DPS ([Chung et al., 2022](https://arxiv.org/abs/2209.14687)) is also implemented.
-
-<br clear="left" /><br />
-
-<a href="https://github.com/KHOUTAIBI/MolecularGraphCaptioning"><img align="left" width="340" src="assets/molecule.webp" alt="Rotating ball-and-stick model of caffeine, with carbon, nitrogen, oxygen and hydrogen atoms colour coded" /></a>
-
-**[Molecular graph captioning](https://github.com/KHOUTAIBI/MolecularGraphCaptioning)**
-
-Generates text descriptions of molecular graphs for a Kaggle challenge. A graph network ([GINE](https://arxiv.org/abs/1905.12265)) retrieves the nearest of 31,008 training molecules, and a fine-tuned [T5](https://arxiv.org/abs/1910.10683) model writes a new caption from theirs. BLEU is 0.37 on 1,000 validation molecules. Figure: caffeine, for illustration.
-
-<br clear="left" /><br />
-
-### Language models
-
-<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache"><img align="left" width="340" src="assets/kv-cache.svg" alt="As each token arrives, the uncached model recomputes all keys and values. The cached model appends only the new pair." /></a>
-
-**[KV caching for autoregressive decoding](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/kv_cache)**<br /><sub>built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
-
-Each attention layer reuses the keys and values of earlier tokens, so only the newest token needs a forward pass. At 1,536 tokens of context, the [GPT-2 benchmark](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/benchmark_kv.txt#L17-L25) recorded about 12&nbsp;ms per decoding step with the cache and 144&nbsp;ms without.
-
-<br clear="left" /><br />
-
-<a href="https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora"><img align="left" width="340" src="assets/lora.svg" alt="Two thin matrices form the low-rank update ΔW = ABᵀ, which is added to the frozen weights W." /></a>
-
-**[LoRA for sequence sorting](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/tree/main/lora)**<br /><sub>built on [Andrej Karpathy’s minGPT](https://github.com/karpathy/minGPT)</sub>
-
-GPT-nano sorted 99.4% of six-digit sequences correctly but failed on ten digits. With the base weights frozen, training rank-8 [LoRA](https://arxiv.org/abs/2106.09685) adapters on ten-digit sequences raised [exact-match accuracy](https://github.com/KHOUTAIBI/LLM-kv-cache-LoRA-efficiency/blob/main/results/20260321_162915/demo_sort_lora.txt#L17-L54) from 0% to 94.7% (4,735 of 5,000 test examples).
-
-<br clear="left" /><br />
-
-<a href="https://github.com/KHOUTAIBI/gpu_llm_flash-attention"><img align="left" width="340" src="assets/flash-attention.svg" alt="Isometric view of a tiled attention matrix, computed one tile at a time with an outer loop over queries and an inner loop over keys" /></a>
-
-**[FlashAttention-2 in Triton](https://github.com/KHOUTAIBI/gpu_llm_flash-attention)**<br /><sub>fork of the repository by [Marc Lelarge](https://github.com/mlelarge)</sub>
-
-Exact attention with memory linear in sequence length, as Triton GPU kernels for the forward and backward passes ([Dao, 2023](https://arxiv.org/abs/2307.08691)). At 16,384 tokens, the forward pass takes 78&nbsp;ms against 133&nbsp;ms for the attention built into PyTorch.
-
-<br clear="left" /><br />
-
-<a href="https://github.com/KHOUTAIBI/controlled-LLM-generation"><img align="left" width="340" src="assets/decoding.svg" alt="Constrained decoding of a JSON object: at each of five steps a finite state machine masks the tokens that would break the pattern" /></a>
-
-**[Constrained decoding](https://github.com/KHOUTAIBI/controlled-LLM-generation)**
-
-Control of language model output: decoding constrained by a regular expression through a token-level automaton ([Willard and Louf, 2023](https://arxiv.org/abs/2307.09702)), selection among sampled programs, and repair of Rust code from verifier errors.
 
 <br clear="left" /><br />
 
