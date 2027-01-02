@@ -180,6 +180,14 @@ Control of language model output: decoding constrained by a regular expression t
 
 ### Geometry and shape
 
+<a href="assets/src/geodesics.py"><img align="left" width="340" src="assets/bunny-geodesics.webp" alt="Heat spreads from one point over the Stanford bunny, then a front sweeps across the surface and leaves evenly spaced contours of geodesic distance, up to 17 cm." /></a>
+
+**[Geodesic distance from heat diffusion](assets/src/geodesics.py)**
+
+How far apart are two points along a curved surface? The [heat method](https://arxiv.org/abs/1204.6216) diffuses heat from a source for a short time, normalizes its gradient and solves a Poisson equation. On the Stanford bunny, with 34,834 vertices, the distances are within 1.1% on average of shortest paths on a refined mesh.
+
+<br clear="left" /><br />
+
 <a href="https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/RNA"><img align="left" width="340" src="assets/rna-segmentation.webp" alt="Two rotating RNA surfaces with the same colours: ground truth labels and labels predicted by PointNet" /></a>
 
 **[Segmentation of RNA surfaces](https://github.com/KHOUTAIBI/MVA-2026/tree/main/Geometry/RNA)**
@@ -222,28 +230,11 @@ Estimates the materials in each pixel of the Jasper Ridge scene from known spect
 
 <br clear="left" /><br />
 
-### Graphs and time series
-
-<a href="https://github.com/KHOUTAIBI/timeseries-graph-learning"><img align="left" width="340" src="assets/weather-graph.webp" alt="A 3D map of Brittany with arcs between weather stations linked by the model" /></a>
-
-**[Graph learning from time series](https://github.com/KHOUTAIBI/timeseries-graph-learning)**<br /><sub>with [Rayane Baraka](https://github.com/Hatsingue)</sub>
-
-Infers a graph from signals by constraining its spectrum ([Kumar et al., 2019](https://arxiv.org/abs/1904.09792)). The links learned from one month of temperatures at 51 stations follow geography: distance alone predicts them with an AUC of 0.95.
-
-<br clear="left" /><br />
-
-<a href="https://github.com/KHOUTAIBI/Iliass_Khoutaibi_Theo_Basseras_Team_1_TimeLDM"><img align="left" width="340" src="assets/timeldm.webp" alt="Six traces per channel overlap almost perfectly for Algorithm 1 and vary less for Algorithm 3 than in the training data." /></a>
-
-**[Sample diversity in latent diffusion for time series](https://github.com/KHOUTAIBI/Iliass_Khoutaibi_Theo_Basseras_Team_1_TimeLDM)**<br /><sub>with Théo Basséras</sub>
-
-Two implementations of [TimeLDM](https://arxiv.org/abs/2407.04211) on five-channel sine waves. In a rerun, the standard deviation across samples, averaged over time and channels, was 0.003 for Algorithm 1 and 0.141 for Algorithm 3, compared with 0.705 for the training data.
-
-<br clear="left" /><br />
-
 ### Other code
 
 - [Representation learning labs](https://github.com/KHOUTAIBI/Representation-Learning-Computer-Vision): course notebooks, including a vision transformer on CIFAR-10
 - [Signal processing and deep learning labs](https://github.com/KHOUTAIBI/AI-DeepLearning): spectral estimation, Kalman filtering, source separation, generative adversarial networks
+- [Graph learning from time series](https://github.com/KHOUTAIBI/timeseries-graph-learning) and [latent diffusion for time series](https://github.com/KHOUTAIBI/Iliass_Khoutaibi_Theo_Basseras_Team_1_TimeLDM): course projects with Rayane Baraka and Théo Basséras
 - [Numerical methods](https://github.com/KHOUTAIBI/NumericalAnalysis): Euler and Runge-Kutta solvers in C++ and Python, applied to a carbon-cycle model
 - [Motor control in ROS 2](https://github.com/KHOUTAIBI/ROS2_master_slave): one motor tracks the position of another over a serial link
 - [Competitive programming in C++](https://github.com/KHOUTAIBI/programming-contest-cpp): graph search, flows, dynamic programming

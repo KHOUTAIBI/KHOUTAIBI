@@ -5,6 +5,7 @@ Small extracts of project outputs, used by the scripts in `assets/src`.
 | File | Content | Source and credit |
 |---|---|---|
 | `adversarial.npz` | One test digit, its perturbations and the confidence surface around it | Re-run of the adversarial examples notebook; MNIST (LeCun, Cortes, Burges) |
+| `bunny.npz` | Triangle mesh of the Stanford bunny, 34,834 vertices | [Stanford 3D Scanning Repository](https://graphics.stanford.edu/data/3Dscanrep/), Stanford Computer Graphics Laboratory |
 | `canyon.npz` | Interferometric phase and height over the Grand Canyon | TerraSAR-X image pair, © DLR / Airbus |
 | `city.npz` | Rectified image and height map, Buenos Aires | WorldView-3, IARPA Multi-View Stereo 3D Mapping Challenge, courtesy of DigitalGlobe |
 | `domain_adaptation.npz` | Projected digits before and after alignment, accuracies | Domain adaptation notebook, positions from a re-run; MNIST (LeCun, Cortes, Burges) and USPS (Hull, 1994) |
