@@ -10,7 +10,8 @@ Small extracts of project outputs, used by the scripts in `assets/src`.
 | `city.npz` | Rectified image and height map, Buenos Aires | WorldView-3, IARPA Multi-View Stereo 3D Mapping Challenge, courtesy of DigitalGlobe |
 | `domain_adaptation.npz` | Projected digits before and after alignment, accuracies | Domain adaptation notebook, positions from a re-run; MNIST (LeCun, Cortes, Burges) and USPS (Hull, 1994) |
 | `fish.npz` | Landmarks, outlines and initial momentum | Course material, MVA |
-| `guided.webp` | Ground truth, measurement and sampling steps for two test images | GenerativeImageModeling; photos from FFHQ (Karras et al., CVPR 2019), CC BY-NC-SA 4.0, cropped |
+| `guided.webp` | Ground truth, measurements, sampling steps and restorations for three test images and four operators | GenerativeImageModeling, main branch and commits 9626617, fd67d05, 72a1272 and 33c9eab; photos from FFHQ (Karras et al., CVPR 2019), CC BY-NC-SA 4.0 |
+| `guided_operators.npz` | Three inpainting masks and the 25x25 motion blur kernel | GenerativeImageModeling, masks recovered from the stored measurements |
 | `maskgit.npz` | Token grids and decoded images over 20 steps | Masked autoencoder notebook with course weights; models trained on MNIST (LeCun, Cortes, Burges) |
 | `rna.npz` | RNA surface (4LT8, chain RB), labels and predictions | MIT licence, © 2019 Adrien Poulenard, Marie-Julie Rakotosaona, Yann Ponty, Maks Ovsjanikov |
 | `ur5.npz` | Trajectory, torques and simplified link meshes | UR5 model from example-robot-data (BSD 3-Clause) |

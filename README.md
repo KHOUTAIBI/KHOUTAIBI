@@ -128,11 +128,11 @@ A CNN distinguishes six tones in synthetic audio with noise and a second sinusoi
 
 ### Generative models
 
-<a href="https://github.com/KHOUTAIBI/GenerativeImageModeling"><img align="left" width="340" src="assets/guided-diffusion.webp" alt="Two portraits with noise and a missing square are restored step by step by a diffusion model, next to the ground truth" /></a>
+<a href="https://github.com/KHOUTAIBI/GenerativeImageModeling"><img align="left" width="340" src="assets/guided-diffusion.webp" alt="Portraits degraded by a square mask, a brush mask, motion blur and a chain of quantisation, masking and downsampling, each restored by a diffusion model and shown next to the ground truth" /></a>
 
 **[Guided diffusion for inverse problems](https://github.com/KHOUTAIBI/GenerativeImageModeling)**<br /><sub>with [Iliass Lasri](https://github.com/iliasslasri)</sub>
 
-Image restoration with a pretrained diffusion model and no task-specific training. Implements DPS ([Chung et al., 2022](https://arxiv.org/abs/2209.14687)) and PiGDM ([Song et al., 2023](https://openreview.net/forum?id=9_gsMA8MRKQ)). Figure: noise and a missing square are removed with PiGDM. Mean PSNR is 31.8&nbsp;dB over 16 FFHQ images.
+A pretrained diffusion model restores degraded photos without retraining. At each sampling step, PiGDM ([Song et al., 2023](https://openreview.net/forum?id=9_gsMA8MRKQ)) pulls the image towards the measurement *y* = *H*(*x*) + noise. Figure: four operators *H*, namely two masks, motion blur, and a chain of wavelet quantisation, masking and 4x downsampling. DPS ([Chung et al., 2022](https://arxiv.org/abs/2209.14687)) is also implemented.
 
 <br clear="left" /><br />
 
